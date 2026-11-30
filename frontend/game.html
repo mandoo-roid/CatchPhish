@@ -879,6 +879,7 @@ function annotate(root, clues, phishing) {
   const words = text => (text.match(/"([^"]+)"/g) || []).map(w => w.slice(1, -1));
   (clues || []).forEach((c, k) => {
     const n = k + 1, f = c.factor || "", tx = c.text || "";
+    if (c.mark && markWord(c.mark, n)) return;   // 수정 (A 11/30): 카드에 형광펜 위치(mark)가 적혀 있으면 그 문구에 먼저 표시 (요구하는 행동처럼 따옴표 없는 단서가 표시되지 않던 문제)
     const ws = words(tx);
     if (ws.length) {
       let done = false;
@@ -892,7 +893,7 @@ function annotate(root, clues, phishing) {
     if (ask && ask[1].some(w => markWord(w, n))) return;
     if (/확장자|첨부/.test(f)) { box(root.querySelector(".attach"), n); return; }
     if (/답장/.test(f)) { box(root.querySelector(".from-detail .reply"), n); return; }   // 새 화면은 답장 주소가 보여서 표시한다
-    if (/발신|보낸 주소|기관 사칭|회사 번호|주소만으로|표시 이름/.test(f)) { box(root.querySelector(".from-detail .addr") || root.querySelector(".sms-top .who"), n); return; }
+    if (/발신|보낸 주소|보낸 번호|기관 사칭|회사 번호|주소만으로|표시 이름/.test(f)) { box(root.querySelector(".from-detail .addr") || root.querySelector(".sms-top .who"), n); return; }
     if (/전화/.test(f) && body) { const m = (body.textContent.match(PHONE_RE) || [])[0]; if (m && markWord(m, n)) return; }
     if (/주소|도메인|링크|로그인|설치|경로/.test(f)) { box(root.querySelector(".lnk"), n); return; }
   });
@@ -958,11 +959,22 @@ function revealClues(card, phishing) {
   card.classList.add("seq"); if (list) list.classList.add("seq-list");
   const items = list ? [...list.children] : [];
   const total = Math.max(ns.length, items.length);
-  for (let k = 0; k < total; k++) setTimeout(() => {
-    if (ns[k] != null) card.querySelectorAll(`[data-n="${ns[k]}"]`).forEach(e => e.classList.add("on"));
-    if (items[k]) items[k].classList.add("on");
-  }, 350 + k * 450);
-  setTimeout(() => st.classList.add("on"), 350 + total * 450 + 150);
+  // 수정 (A 11/30): 화면에서 메시지가 보일 때 시작한다 (폰에서는 위 결과 띠를 읽고 내려야 보여서, 미리 끝나 버리던 문제)
+  const go = () => {
+    for (let k = 0; k < total; k++) setTimeout(() => {
+      if (ns[k] != null) card.querySelectorAll(`[data-n="${ns[k]}"]`).forEach(e => e.classList.add("on"));
+      if (items[k]) items[k].classList.add("on");
+    }, 350 + k * 450);
+    setTimeout(() => st.classList.add("on"), 350 + total * 450 + 150);
+  };
+  //   메시지가 화면에 거의 다 들어오고(메시지가 화면보다 길면 화면의 80%를 채울 때), 결과 띠를 읽을 시간 1.5초가 지난 뒤에 시작
+  if (!("IntersectionObserver" in window)) { setTimeout(go, 1500); return; }
+  const need = Math.min(.85, innerHeight * .8 / Math.max(1, card.getBoundingClientRect().height));
+  let seen = false, ready = false, started = false;
+  const tryGo = () => { if (seen && ready && !started) { started = true; io.disconnect(); go(); } };
+  const io = new IntersectionObserver(es => { if (es.some(e => e.intersectionRatio >= need - .01)) { seen = true; tryGo(); } }, { threshold: [need - .01, need] });
+  io.observe(card);
+  setTimeout(() => { ready = true; tryGo(); }, 1500);
 }
 
 /* =====================================================================
