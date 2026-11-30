@@ -79,13 +79,14 @@ main:focus { outline: none; }
 .intro .peek svg { display: block; width: 100%; height: auto; }
 .modes { display: grid; gap: .7rem; margin-top: 1.2rem; }
 @media (min-width: 40rem) { .modes { grid-template-columns: 1fr 1fr; } }
-.mode { text-align: left; font: inherit; cursor: pointer; padding: .9rem 1rem; border: var(--bw) solid var(--navy); border-radius: 18px; box-shadow: 4px 5px 0 var(--navy); background: var(--paper); color: var(--navy); }
+.mode { display: flex; gap: .8rem; align-items: center; text-align: left; font: inherit; cursor: pointer; padding: .9rem 1rem; border: var(--bw) solid var(--navy); border-radius: 18px; box-shadow: 4px 5px 0 var(--navy); background: var(--paper); color: var(--navy); }
 .mode:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--navy); }
 .mode b { display: block; font-family: var(--title); font-weight: 400; font-size: 1.45rem; }
-.mode span { display: block; margin-top: .2rem; font-size: .86rem; line-height: 1.5; }
-.mode.easy { background: var(--blue-soft, #E3ECFA); }
-.mode.hard { background: var(--navy); color: #fff; }
-.mode.hard b { color: var(--point); }
+.mode span { display: block; margin-top: .2rem; font-size: .9rem; font-weight: 700; line-height: 1.5; }
+.mode i { flex: none; width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; border: 3px solid var(--navy); background: #fff; font-style: normal; font-size: 1.5rem; }   /* 수정 (A 12/01): 버튼을 아이콘 + 한 줄로, 파란색 대신 라벤더와 노랑 (배경, 마스코트 파랑과 겹치지 않게) */
+.mode.easy { background: #DCD3FF; }
+.mode.hard { background: #FFD95A; }
+
 .mode-tag { display: inline-block; margin-left: .5rem; font-size: .8rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; border: 2px solid var(--navy); vertical-align: middle; }
 .rules { padding: 1.2rem 1.3rem; margin: 1rem 0 0; display: grid; gap: .6rem; list-style: none; }
 .rules li { display: flex; gap: .7rem; align-items: baseline; }
@@ -363,8 +364,8 @@ main:focus { outline: none; }
           <li><span>20초마다 1단계, 2단계, 3단계로 어려워져요 (쉬움 모드는 2단계까지)</span></li>
         </ul>
         <div class="modes">
-          <button class="mode easy" id="easybtn"><b>쉬움 모드</b><span>가볍게 체험해요. 카드가 천천히 사라지고 2단계까지만 나와요. 순위표에는 올라가지 않아요</span></button>
-          <button class="mode hard" id="gobtn"><b>도전 모드</b><span>3단계까지, 순위표에 기록을 올려요. 부스 1등 선물은 도전 모드 기록으로!</span></button>
+          <button class="mode easy" id="easybtn"><i aria-hidden="true">🌱</i><span><b>쉬움 모드</b>가볍게 체험해요</span></button>
+          <button class="mode hard" id="gobtn"><i aria-hidden="true">🏆</i><span><b>도전 모드</b>1등에 도전! 순위표에 기록이 남아요</span></button>
         </div>
         <div class="row" style="margin-top:.9rem;align-items:center"><button class="snd" id="snd0" aria-pressed="false" aria-label="소리 끄기">🔊 소리 켜짐</button></div>
         <p class="muted" style="margin-top:.7rem;font-size:.88rem">게임 중에 소리가 나와요. 끄려면 🔊 버튼을 누르세요.</p>
