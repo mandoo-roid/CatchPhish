@@ -97,6 +97,37 @@ main:focus { outline: none; }
 .go.f { background: var(--navy); color: #fff; }
 @media (min-width: 40rem) { .go3 { grid-template-columns: repeat(3, 1fr); } .go { min-height: 13rem; } }
 @media (min-width: 72rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+
+/* ===== 첫 화면 낚시 애니메이션 (A 11/30, 부스용) =====
+   넓은 화면: 피싱 메신저가 버튼을 깔짝거리면 마스코트가 낚싯대로 걸어 왼쪽 위로 날려 보냄. 좁은 화면(폰): 마스코트가 빙글 돌기만.
+   피싱 메신저 그림은 AI 생성 이미지 (11/10 게임 시작 그림을 사이트 색으로 바꿈). 마스코트 왼쪽 위 선 3개는 평소엔 숨기고 잡아당길 때만 보임 */
+.hero { position: relative; }
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
+.fx text { font-family: var(--title); }
+.m-lines { opacity: 0; transition: opacity .12s; }
+.m-lines.on { opacity: 1; }
+.m-glass { transition: opacity .2s; }
+.m-glass.off { opacity: 0; }
+.m-rod { opacity: 0; transform-box: view-box; transform-origin: 165px 150px; transform: scale(.3); transition: opacity .15s, transform .3s cubic-bezier(.2,1.6,.4,1); }
+.m-rod.on { opacity: 1; transform: none; }
+#rodArm { transform-box: view-box; transform-origin: 165px 150px; transition: transform .25s ease-out; }
+.mascot-big { transform-origin: 50% 60%; }
+.mascot-big.proud { animation: proud 1.05s cubic-bezier(.3,.7,.4,1); }
+@keyframes proud { 0% { transform: none; } 12% { transform: translateY(4%) scale(1.08,.88); } 30% { transform: translateY(-38%) rotate(120deg) scale(.96,1.06); } 55% { transform: translateY(-46%) rotate(300deg); } 72% { transform: translateY(0) rotate(360deg) scale(1.12,.86); } 86% { transform: rotate(360deg) scale(.97,1.04); } 100% { transform: rotate(360deg); } }
+.fx .cheer path { opacity: 0; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
+.fx .cheer.on path { animation: cheer .9s ease-out forwards; }
+.fx .cheer.on path:nth-child(2) { animation-delay: .08s; } .fx .cheer.on path:nth-child(3) { animation-delay: .16s; } .fx .cheer.on path:nth-child(4) { animation-delay: .1s; } .fx .cheer.on path:nth-child(5) { animation-delay: .2s; }
+@keyframes cheer { 0% { opacity: 0; transform: translate(0,0) scale(.2); } 30% { opacity: 1; transform: translate(calc(var(--dx) * .6), calc(var(--dy) * .6)) scale(1.5) rotate(40deg); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5) rotate(120deg); } }
+.go.poke { animation: poke .32s ease-out; }
+@keyframes poke { 0%,100% { transform: none; } 30% { transform: translate(4px, 2px) rotate(1.5deg); } 65% { transform: translate(-3px, -1px) rotate(-1deg); } }
+.fx .drip { animation: drip .45s ease-in infinite; }
+@keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+.fx .puff { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fx .puff.on { animation: puff .55s ease-out; }
+@keyframes puff { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.9) translateY(-6px); } }
+.fx .tw { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.fx .tw.on { animation: tw .6s ease-out; }
+@keyframes tw { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.2) rotate(45deg); } 100% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 </style>
 </head>
 <body>
@@ -113,7 +144,19 @@ main:focus { outline: none; }
 <main class="main" id="main">
   <section class="hero">
     <div>
-      <svg class="mascot-big" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" aria-hidden="true">   <g stroke="#2B5FB8" stroke-width="4.5" stroke-linecap="round">       <line x1="34" y1="34" x2="20" y2="20"/><line x1="52" y1="26" x2="48" y2="8"/><line x1="26" y1="52" x2="8" y2="48"/></g>   <g transform="rotate(-9 100 108)">     <rect x="34" y="52" width="136" height="104" rx="18" fill="#3B7BE0" stroke="#2B5FB8" stroke-width="3"/>     <path d="M42 62 L102 104 L162 62" fill="none" stroke="#DCE8FB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>     <ellipse cx="80" cy="122" rx="12" ry="14" fill="#FFFFFF" stroke="#2B5FB8" stroke-width="2"/>     <ellipse cx="122" cy="122" rx="12" ry="14" fill="#FFFFFF" stroke="#2B5FB8" stroke-width="2"/>     <circle cx="87" cy="125" r="5.5" fill="#1B2E5E"/><circle cx="129" cy="125" r="5.5" fill="#1B2E5E"/>     <circle cx="89" cy="122.5" r="1.6" fill="#FFFFFF"/><circle cx="131" cy="122.5" r="1.6" fill="#FFFFFF"/>     <path d="M66 104 L92 107" stroke="#1B2E5E" stroke-width="4.5" stroke-linecap="round"/>     <path d="M110 100 Q122 86 136 96" fill="none" stroke="#1B2E5E" stroke-width="4.5" stroke-linecap="round"/>     <path d="M94 144 L112 140" stroke="#1B2E5E" stroke-width="4" stroke-linecap="round"/>   </g>   <line x1="168" y1="150" x2="150" y2="176" stroke="#2B5FB8" stroke-width="10" stroke-linecap="round"/>   <circle cx="182" cy="126" r="28" fill="#DCE8FB" fill-opacity="0.55" stroke="#2B5FB8" stroke-width="6"/>   <path d="M168 114 Q174 106 184 106" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/> </svg>
+      <svg class="mascot-big" id="masSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" overflow="visible" aria-hidden="true">
+        <g id="mLines" class="m-lines"><g stroke="#2B5FB8" stroke-width="4.5" stroke-linecap="round">       <line x1="34" y1="34" x2="20" y2="20"/><line x1="52" y1="26" x2="48" y2="8"/><line x1="26" y1="52" x2="8" y2="48"/></g></g>
+        <g id="mBody"><g transform="rotate(-9 100 108)">     <rect x="34" y="52" width="136" height="104" rx="18" fill="#3B7BE0" stroke="#2B5FB8" stroke-width="3"/>     <path d="M42 62 L102 104 L162 62" fill="none" stroke="#DCE8FB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>     <ellipse cx="80" cy="122" rx="12" ry="14" fill="#FFFFFF" stroke="#2B5FB8" stroke-width="2"/>     <ellipse cx="122" cy="122" rx="12" ry="14" fill="#FFFFFF" stroke="#2B5FB8" stroke-width="2"/>     <circle cx="87" cy="125" r="5.5" fill="#1B2E5E"/><circle cx="129" cy="125" r="5.5" fill="#1B2E5E"/>     <circle cx="89" cy="122.5" r="1.6" fill="#FFFFFF"/><circle cx="131" cy="122.5" r="1.6" fill="#FFFFFF"/>     <path d="M66 104 L92 107" stroke="#1B2E5E" stroke-width="4.5" stroke-linecap="round"/>     <path d="M110 100 Q122 86 136 96" fill="none" stroke="#1B2E5E" stroke-width="4.5" stroke-linecap="round"/>     <path d="M94 144 L112 140" stroke="#1B2E5E" stroke-width="4" stroke-linecap="round"/>   </g></g>
+        <g id="mGlass" class="m-glass"><line x1="168" y1="150" x2="150" y2="176" stroke="#2B5FB8" stroke-width="10" stroke-linecap="round"/>   <circle cx="182" cy="126" r="28" fill="#DCE8FB" fill-opacity="0.55" stroke="#2B5FB8" stroke-width="6"/>   <path d="M168 114 Q174 106 184 106" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/> </g>
+        <g id="mRod" class="m-rod"><circle id="rodGrip" cx="160" cy="154" r="1" opacity="0"/><g id="rodArm">
+          <line x1="160" y1="154" x2="300" y2="18" stroke="#0F1F45" stroke-width="6" stroke-linecap="round"/>
+          <line x1="160" y1="154" x2="186" y2="129" stroke="#FFE699" stroke-width="12" stroke-linecap="round"/>
+          <line x1="160" y1="154" x2="186" y2="129" stroke="#0F1F45" stroke-width="12" stroke-linecap="round" stroke-opacity="0" />
+          <circle cx="196" cy="140" r="11" fill="#FFE699" stroke="#0F1F45" stroke-width="4"/>
+          <circle cx="196" cy="140" r="3" fill="#0F1F45"/>
+          <circle id="rodTip" cx="300" cy="18" r="2" fill="#0F1F45"/>
+        </g></g>
+      </svg>
       <h1>오늘 받은 그 메일,<br>진짜였을까요?</h1>
       <p class="say"><span class="band">모두 의심하지 말고, 요구하는 행동을 보세요</span></p>
       <p class="facts">이름은 저장하지 않고, 기록은 익명 번호로만 남아요.</p>
@@ -123,6 +166,32 @@ main:focus { outline: none; }
         <a class="go o" href="/game?mode=org"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 24V6l10-2v20M15 9h8v15M3 24h22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 10h2M9 14h2M9 18h2M19 13h0.01M19 17h0.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>기관용</b><span class="kw">직원 교육 · 통계</span><span class="ds">직원은 직군별 메시지로 체험하고, 담당자는 약한 유형을 통계로 봐요</span></a>
         <a class="go f" href="/train"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 4h10v6a5 5 0 0 1-10 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 6H5v2a4 4 0 0 0 4 4M19 6h4v2a4 4 0 0 1-4 4M14 15v4M10 23h8M11 19h6v4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>자유 훈련</b><span class="kw">순위표</span><span class="ds">체험 없이 바로 게임! 별명으로 순위표에 도전해요</span></a>
       </nav>
+    <svg class="fx" id="fx" aria-hidden="true">
+      <path id="line" d="" fill="none" stroke="#0F1F45" stroke-width="2.5" stroke-linecap="round"/>
+      <g id="vil" opacity="0">
+        <g id="vSweat" opacity="0">
+          <path class="drip" d="M92 6 q9 13 0 19 q-9 -6 0 -19z" fill="#7FB2F0" stroke="#0F1F45" stroke-width="2"/>
+          <path class="drip" style="animation-delay:.2s" d="M-4 26 q7 11 0 15 q-7 -4 0 -15z" fill="#7FB2F0" stroke="#0F1F45" stroke-width="2"/>
+        </g>
+        <svg width="92" height="99" viewBox="130 118 120 130" overflow="visible">
+          <path d="M154 150 H226 A16 16 0 0 1 242 166 V214 A16 16 0 0 1 226 230 H176 L148 248 L160 230 H154 A16 16 0 0 1 138 214 V166 A16 16 0 0 1 154 150 Z" fill="#C9D0DC" stroke="#0F1F45" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="168" y="122" width="44" height="30" rx="6" fill="#1B2A41"/><rect x="168" y="141" width="44" height="6" fill="#56657D"/><ellipse cx="190" cy="152" rx="42" ry="7" fill="#1B2A41"/>
+          <rect x="154" y="170" width="32" height="17" rx="7" fill="#1B2A41"/><rect x="194" y="170" width="32" height="17" rx="7" fill="#1B2A41"/>
+          <line x1="186" y1="177" x2="194" y2="177" stroke="#1B2A41" stroke-width="3"/>
+          <path d="M168 203 Q179 193 190 201 Q201 193 212 203 Q201 209 190 204 Q179 209 168 203 Z" fill="#1B2A41"/>
+        </svg>
+        <text id="vBang" x="46" y="-8" font-size="60" text-anchor="middle" fill="#E5322D" opacity="0">!</text>
+      </g>
+      <g id="puffs"><circle class="puff" r="9" fill="#B8C4D8"/><circle class="puff" r="9" fill="#B8C4D8"/><circle class="puff" r="7" fill="#B8C4D8"/></g>
+      <g id="cheer" class="cheer">
+        <path style="--dx:-119px;--dy:-102px" d="M0 -14 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.5"/>
+        <path style="--dx:119px;--dy:-119px" d="M0 -12 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.5"/>
+        <path style="--dx:-153px;--dy:17px" d="M0 -10 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE699" stroke="#0F1F45" stroke-width="2"/>
+        <path style="--dx:161px;--dy:8px" d="M0 -10 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#FFE699" stroke="#0F1F45" stroke-width="2"/>
+        <path style="--dx:0px;--dy:-161px" d="M0 -12 l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.5"/>
+      </g>
+      <path id="tw" class="tw" d="M0 -16 l5 11 11 5 -11 5 -5 11 -5 -11 -11 -5 11 -5z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.5"/>
+    </svg>
   </section>
 </main>
 <script>
@@ -132,6 +201,120 @@ const setMenu = open => { side.classList.toggle("open", open); menuBtn.setAttrib
 menuBtn.onclick = () => setMenu(!side.classList.contains("open"));
 document.addEventListener("click", e => { if (side.classList.contains("open") && !side.contains(e.target) && e.target !== menuBtn) setMenu(false); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+// ===== 첫 화면 낚시 애니메이션 (A 11/30) =====
+// 넓은 화면(태블릿, PC): 피싱 메신저가 떨어져 버튼을 깔짝거리면, 마스코트가 낚싯대를 던져 걸고 확 당겨 왼쪽 위로 날려 보낸다. 끝나면 마스코트만 남고, 8초 쉬고 다시.
+// 좁은 화면(폰, 버튼이 세로로 쌓이는 40rem 미만): 마스코트가 빙글 돌고 별이 터지는 것만 반복.
+// 다른 화면에 갔다가 뒤로 돌아오면(pageshow), 탭을 다시 보면(visibilitychange) 처음부터 다시 시작.
+(() => {
+  const $ = id => document.getElementById(id);
+  const hero = document.querySelector('.hero'), fx = $('fx'), vil = $('vil'), line = $('line');
+  const btns = [...document.querySelectorAll('.go')];
+  const HOLD = 8000;
+  let run = 0, taut = false, lastW = innerWidth;
+  const narrow = () => matchMedia('(max-width: 39.99rem)').matches;
+  const VW = 92, VH = 99;
+  const sleep = (ms, id) => new Promise((ok, no) => setTimeout(() => id === run ? ok() : no('stop'), ms));
+  const ease = { lin: t => t, out: t => 1 - (1 - t) ** 3, in: t => t * t * t, io: t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2 };
+  const tween = (ms, fn, e = ease.lin, id) => new Promise((ok, no) => {
+    const t0 = performance.now();
+    const step = now => { if (id !== run) return no('stop'); const t = Math.min(1, (now - t0) / ms); fn(e(t)); t < 1 ? requestAnimationFrame(step) : ok(); };
+    requestAnimationFrame(step);
+  });
+  const box = el => { const h = hero.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height }; };
+  const V = { x: 0, y: 0, r: 0, s: 1, sy: 1 };
+  const draw = () => { vil.setAttribute('transform', `translate(${V.x} ${V.y}) rotate(${V.r} ${VW / 2} ${VH}) translate(${VW / 2} ${VH}) scale(${V.s} ${V.s * V.sy}) translate(${-VW / 2} ${-VH})`); };
+  const show = (id, v) => $(id).setAttribute('opacity', v ? 1 : 0);
+  const puff = (x, y) => { const cs = $('puffs').children; [[x + 14, y], [x + VW - 14, y], [x + VW / 2, y + 4]].forEach(([cx, cy], i) => { const c = cs[i]; c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.classList.remove('on'); void c.getBBox(); c.classList.add('on'); }); };
+  const poke = b => { b.classList.remove('poke'); void b.offsetWidth; b.classList.add('poke'); };
+  const tipPos = () => { const t = box($('rodTip')); return { x: t.x + t.w / 2, y: t.y + t.h / 2 }; };
+  const spot = b => { const r = box(b); return { x: r.x + r.w * .55 - VW / 2, y: r.y - VH + 8 }; };
+  const qb = (a, c, b, t) => ({ x: (1 - t) ** 2 * a.x + 2 * (1 - t) * t * c.x + t * t * b.x, y: (1 - t) ** 2 * a.y + 2 * (1 - t) * t * c.y + t * t * b.y });
+  const rod = deg => { $('rodArm').style.transform = `rotate(${deg}deg)`; };
+  const hookPt = () => ({ x: V.x + VW * .55, y: V.y + 10 });
+  const tense = () => { const tp = tipPos(), hp = hookPt(); line.setAttribute('d', `M${tp.x} ${tp.y} Q${(tp.x + hp.x) / 2} ${(tp.y + hp.y) / 2 + 26} ${hp.x} ${hp.y}`); };
+  const tick = () => { if (taut) tense(); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  const spin = () => {
+    const mb = box($('masSvg')), ch = $('cheer');
+    ch.setAttribute('transform', `translate(${mb.x + mb.w / 2} ${mb.y + mb.h / 2})`);
+    $('masSvg').classList.remove('proud'); void $('masSvg').getBBox(); $('masSvg').classList.add('proud');
+    setTimeout(() => { ch.classList.remove('on'); void ch.getBBox(); ch.classList.add('on'); }, 380);
+  };
+  function reset() {
+    taut = false;
+    vil.setAttribute('opacity', 0); line.setAttribute('d', '');
+    ['vBang', 'vSweat'].forEach(i => show(i, 0));
+    $('mRod').classList.remove('on'); $('mGlass').classList.remove('off'); $('mLines').classList.remove('on');
+    $('masSvg').classList.remove('proud'); $('cheer').classList.remove('on'); rod(0);
+    V.r = 0; V.s = 1; V.sy = 1;
+  }
+  async function play(id) {
+    reset();
+    await sleep(700, id);
+    const s1 = spot(btns[0]);
+    V.x = s1.x; V.y = -VH - 60; draw(); vil.setAttribute('opacity', 1);
+    await tween(450, t => { V.y = -VH - 60 + (s1.y + VH + 60) * t; draw(); }, ease.in, id);
+    puff(V.x, V.y + VH - 4);
+    await tween(320, t => { V.sy = 1 - .28 * Math.sin(Math.PI * t) ; draw(); }, ease.lin, id);
+    for (let k = 0; k < 3; k++) { await tween(170, t => { V.r = 14 * Math.sin(Math.PI * t); draw(); }, ease.lin, id); poke(btns[0]); await sleep(120, id); }
+    const s2 = spot(btns[1]), from = { x: V.x, y: V.y };
+    await tween(420, t => { V.x = from.x + (s2.x - from.x) * t; V.y = from.y + (s2.y - from.y) * t - 70 * Math.sin(Math.PI * t); V.r = -10 * Math.sin(Math.PI * t); draw(); }, ease.io, id);
+    puff(V.x, V.y + VH - 4);
+    const gp = (() => { const g = box($('rodGrip')); return { x: g.x + g.w / 2, y: g.y + g.h / 2 }; })();
+    const aim = Math.atan2((V.y + 10) - gp.y, (V.x + VW * .55) - gp.x) * 180 / Math.PI;
+    const castDeg = Math.max(10, Math.min(80, (aim + 44) * .6));
+    $('mGlass').classList.add('off'); $('mRod').classList.add('on'); rod(castDeg - 55);
+    for (let k = 0; k < 2; k++) { await tween(170, t => { V.r = 14 * Math.sin(Math.PI * t); draw(); }, ease.lin, id); poke(btns[1]); await sleep(120, id); }
+    rod(castDeg); await sleep(300, id);
+    const target = { x: V.x + VW * .55, y: V.y + 10 };
+    await tween(520, t => {
+      const a = tipPos(), steep = Math.abs(target.y - a.y) > Math.abs(target.x - a.x);
+      const c = steep ? { x: Math.max(a.x, target.x) + 70, y: (a.y + target.y) / 2 - 40 } : { x: (a.x + target.x) / 2, y: Math.min(a.y, target.y) - 140 };
+      const pts = []; for (let i = 0; i <= 20; i++) pts.push(qb(a, c, target, t * i / 20));
+      line.setAttribute('d', 'M' + pts.map(p => `${p.x} ${p.y}`).join(' L'));
+    }, ease.out, id);
+    taut = true;
+    show('vBang', 1); show('vSweat', 1);
+    const base = { x: V.x, y: V.y };
+    await tween(260, t => { V.y = base.y - 30 * Math.sin(Math.PI * t); V.sy = 1 + .1 * Math.sin(Math.PI * t); draw(); }, ease.lin, id);
+    await tween(560, t => { V.x = base.x + 4 * Math.sin(t * 40); V.r = 4 * Math.sin(t * 34); draw(); }, ease.lin, id);
+    show('vBang', 0);
+    $('mLines').classList.add('on'); rod(-58);
+    await sleep(110, id);
+    taut = false; line.setAttribute('d', ''); show('vSweat', 0);
+    const st = { x: V.x, y: V.y }, end = { x: -VW * .3, y: -40 }, ctrl = { x: st.x * .55, y: Math.min(st.y, 0) - 260 };
+    await tween(1100, t => { const p = qb(st, ctrl, end, t); V.x = p.x; V.y = p.y; V.s = 1 - .96 * t; V.r = -900 * t; V.sy = 1; draw(); vil.setAttribute('opacity', t > .9 ? (1 - t) * 10 : 1); }, ease.out, id);
+    vil.setAttribute('opacity', 0);
+    const tw = $('tw'); tw.setAttribute('transform', `translate(${end.x + VW / 2} ${end.y + VH / 2 + 20})`); tw.classList.remove('on'); void tw.getBBox(); tw.classList.add('on');
+    $('mLines').classList.remove('on'); rod(0);
+    await sleep(350, id);
+    $('mRod').classList.remove('on'); $('mGlass').classList.remove('off');
+    await sleep(250, id);
+    spin();
+    await sleep(380 + HOLD, id);
+    loop();
+  }
+  function loop() {
+    const id = ++run;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reset(); return; }
+    if (document.hidden) { setTimeout(() => id === run && loop(), 2000); return; }
+    (narrow() ? playPhone(id) : play(id)).catch(() => {});
+  }
+  async function playPhone(id) {
+    reset();
+    await sleep(1500, id);
+    spin();
+    await sleep(1400 + HOLD, id);
+    loop();
+  }
+  const stop = () => { run++; reset(); };
+  window.addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; stop(); loop(); });
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', e => { if (e.persisted) { stop(); setTimeout(loop, 300); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else setTimeout(loop, 300); });
+  setTimeout(loop, 900);
+})();
 </script>
 </body>
 </html>
