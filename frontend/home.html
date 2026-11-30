@@ -99,7 +99,7 @@ main:focus { outline: none; }
 @media (min-width: 72rem) { .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
 
 /* ===== 첫 화면 낚시 애니메이션 (A 11/30, 부스용) =====
-   넓은 화면: 피싱 메신저가 버튼을 깔짝거리면 마스코트가 낚싯대로 걸어 왼쪽 위로 날려 보냄. 좁은 화면(폰): 마스코트가 빙글 돌기만.
+   넓은 화면: 피싱 메신저가 버튼을 깔짝거리면 마스코트가 낚싯대로 걸어 왼쪽 위로 날려 보냄. 좁은 화면(폰): 들어왔을 때 마스코트가 한 번 빙글 돌기만.
    피싱 메신저 그림은 AI 생성 이미지 (11/10 게임 시작 그림을 사이트 색으로 바꿈). 마스코트 왼쪽 위 선 3개는 평소엔 숨기고 잡아당길 때만 보임 */
 .hero { position: relative; }
 .fx { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 5; }
@@ -204,7 +204,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(fals
 
 // ===== 첫 화면 낚시 애니메이션 (A 11/30) =====
 // 넓은 화면(태블릿, PC): 피싱 메신저가 떨어져 버튼을 깔짝거리면, 마스코트가 낚싯대를 던져 걸고 확 당겨 왼쪽 위로 날려 보낸다. 끝나면 마스코트만 남고, 8초 쉬고 다시.
-// 좁은 화면(폰, 버튼이 세로로 쌓이는 40rem 미만): 마스코트가 빙글 돌고 별이 터지는 것만 반복.
+// 좁은 화면(폰, 버튼이 세로로 쌓이는 40rem 미만): 처음 들어왔을 때와 다른 화면에서 돌아왔을 때만 마스코트가 빙글 돌고 별이 터짐 (반복하지 않음).
 // 다른 화면에 갔다가 뒤로 돌아오면(pageshow), 탭을 다시 보면(visibilitychange) 처음부터 다시 시작.
 (() => {
   const $ = id => document.getElementById(id);
@@ -305,8 +305,6 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(fals
     reset();
     await sleep(1500, id);
     spin();
-    await sleep(1400 + HOLD, id);
-    loop();
   }
   const stop = () => { run++; reset(); };
   window.addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; stop(); loop(); });
