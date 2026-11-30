@@ -361,6 +361,54 @@ details.detail p { font-size: .9rem; }
 .cmp-row .val { text-align: right; }
 .more { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; margin-top: 1.6rem; padding-top: 1.1rem; border-top: 2px dashed var(--line); font-weight: 700; color: var(--navy); }
 .more a { color: var(--blue); }
+
+/* ===== 부스용 움직임 (A 11/30) ===== */
+/* A. 문제 화면 문자 목록 */
+.sms[data-view="list"] > .sms-top, .sms[data-view="list"] > .sms-thread, .sms[data-view="list"] > .sms-input { display: none; }
+.sms[data-view="read"] > .sms-list { display: none; }
+.sms.arrive { animation: buzz .45s linear .25s; }
+@keyframes buzz { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-3px) rotate(-.6deg); } 30% { transform: translateX(3px) rotate(.6deg); } 45% { transform: translateX(-3px); } 60% { transform: translateX(3px); } 75% { transform: translateX(-2px); } }
+.sms-list { display: flex; flex-direction: column; flex: 1; }
+.sms-title { margin: 0; padding: .4rem 1rem .7rem; font-family: var(--title); font-size: 1.3rem; color: var(--navy); border-bottom: 1.5px solid var(--line); }
+.sms-row { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "av nm tm" "av pv pv"; gap: .1rem .65rem; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: var(--paper); border: 0; border-bottom: 1px solid var(--line); padding: .75rem 1rem; }
+.sms-row .av { grid-area: av; width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--field); border: 1.5px solid var(--line); font-weight: 900; color: var(--muted); }
+.sms-row .nm { grid-area: nm; font-weight: 700; color: var(--ink); font-size: .92rem; }
+.sms-row time { grid-area: tm; font-size: .75rem; color: var(--muted); }
+.sms-row .pv { grid-area: pv; font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sms-row .tap-me { grid-column: 2 / -1; }
+.sms-row.new { background: var(--blue-soft); cursor: pointer; animation: rowIn .45s cubic-bezier(.2,1.3,.4,1) .2s both, rowPulse 1.2s ease-in-out .9s infinite; }
+.sms-row.new .nm::after { content: ""; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--blue); margin-left: .4rem; vertical-align: middle; }
+.sms-row.old { opacity: .85; }
+@keyframes rowIn { 0% { opacity: 0; transform: translateY(-12px); } 100% { opacity: 1; transform: none; } }
+@keyframes rowPulse { 0%, 100% { box-shadow: inset 0 0 0 0 rgba(37,99,201,0); } 50% { box-shadow: inset 0 0 0 3px rgba(37,99,201,.45); } }
+/* B. 해설: 단서를 번호 순서대로 */
+#exCard { position: relative; }
+.seq mark.clue { background: linear-gradient(var(--point), var(--point)) no-repeat 0 70% / 0% 80%; transition: background-size .5s ease-out; }
+.seq mark.clue.on { background-size: 100% 80%; }
+.seq .clue-wrap:not(.on) { outline-color: transparent; }
+.seq .clue-wrap { transition: outline-color .3s; }
+.seq .pin { opacity: 0; transform: scale(.4); transition: opacity .2s, transform .3s cubic-bezier(.2,1.6,.4,1); }
+.seq .pin.on { opacity: 1; transform: none; }
+.seq-list li { opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.seq-list li.on { opacity: 1; transform: none; }
+.stamp { position: absolute; right: .4rem; bottom: .6rem; z-index: 2; width: 4.4rem; height: 4.4rem; border: 4px solid var(--danger); border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--title); font-size: 1.3rem; color: var(--danger); background: rgba(253,236,236,.88); transform: rotate(-14deg); opacity: 0; pointer-events: none; }
+.stamp.safe { border-color: var(--safe); color: var(--safe); background: rgba(227,244,234,.9); }
+.stamp.on { animation: stamp .42s cubic-bezier(.3,1.4,.5,1) forwards; }
+@keyframes stamp { 0% { opacity: 0; transform: rotate(-14deg) scale(2.2); } 60% { opacity: 1; transform: rotate(-14deg) scale(.92); } 100% { opacity: 1; transform: rotate(-14deg) scale(1); } }
+/* C. 결과: 성취도가 오르면 마스코트 */
+.gain-card .ico { position: relative; }
+.gain-card .ico .m { width: 2.5rem; height: auto; }
+.gain-card .ico.spin { animation: spin 1.05s cubic-bezier(.3,.7,.4,1); }
+@keyframes spin { 0% { transform: none; } 12% { transform: translateY(4%) scale(1.08,.88); } 30% { transform: translateY(-34%) rotate(120deg); } 55% { transform: translateY(-40%) rotate(300deg); } 72% { transform: translateY(0) rotate(360deg) scale(1.12,.86); } 100% { transform: rotate(360deg); } }
+.burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.burst i { position: absolute; width: 1rem; height: 1rem; margin: -.5rem; opacity: 0; background: var(--point); border: 2px solid var(--navy);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.burst.on i { animation: fly .9s ease-out forwards; }
+.burst.on i:nth-child(2) { animation-delay: .06s; } .burst.on i:nth-child(3) { animation-delay: .12s; } .burst.on i:nth-child(4) { animation-delay: .08s; } .burst.on i:nth-child(5) { animation-delay: .16s; }
+@keyframes fly { 0% { opacity: 0; transform: translate(0,0) scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(120deg); } }
+@media (prefers-reduced-motion: reduce) { .sms.arrive, .sms-row.new { animation: none; } }
 </style>
 </head>
 <body>
@@ -393,7 +441,7 @@ const SURVEY = [
   { id: "Q4", text: "최근 1년 안에 정보보안(피싱) 교육을 받은 적이 있나요?", options: ["있다", "없다", "기억나지 않는다"] }
 ];
 // 제한 시간 (팀 결정 4번). 시간이 지나도 고를 수 있고, 시간 안에 못 고른 수만 결과에 표시
-const LIMIT = { sms: 15, email: 25 };
+const LIMIT = { sms: 15, email: 20 };   // 수정 (A 11/30): 메시지를 연 뒤부터 시간이 흐르게 바꾸면서 메일 25초 → 20초 (여는 데 쓰던 시간을 뺌)
 const PREVIEW_MS = 2200;   // 선택 미리보기 시간 (B 11/09)
 const UNAVAILABLE = { whois: "도메인이 언제 만들어졌는지", spf: "메일 서버 검사 결과", auth: "메일 서버 인증 결과" };
 const DEFAULT_LABELS = { click: "안내대로 바로 처리한다", call: "적힌 연락처로 문의한다", official: "따로 확인한다" };
@@ -589,8 +637,8 @@ function intro() {
     org ? "평소 업무 중이라고 생각하고, 실제로 할 행동을 골라 주세요." : "평소처럼 받은 메시지라고 생각하고, 실제로 할 행동을 골라 주세요.",
     org ? "진짜 업무 메시지도 섞여 있어요. 모든 메시지를 의심하면 업무가 늦어진 것으로 기록돼요." : "진짜 메시지도 섞여 있어요. 모든 메시지를 의심하면 할 일이 늦어진 것으로 기록돼요.",
     "행동을 고르면 그 행동이 어떻게 진행되는지 먼저 보여 주고, 이어서 해설이 나와요.",
-    `문자 ${LIMIT.sms}초, 메일 ${LIMIT.email}초 제한이 있어요. 시간이 지나도 고를 수 있어요.`
-  ] : ["처음 보는 메시지예요. 배운 대로 골라 보세요.", `문자 ${LIMIT.sms}초, 메일 ${LIMIT.email}초 제한이 있어요. 시간이 지나도 고를 수 있어요.`];
+    `메시지를 열면 시간이 흘러요. 문자 ${LIMIT.sms}초, 메일 ${LIMIT.email}초 제한이 있고, 시간이 지나도 고를 수 있어요.`
+  ] : ["처음 보는 메시지예요. 배운 대로 골라 보세요.", `메시지를 열면 시간이 흘러요. 문자 ${LIMIT.sms}초, 메일 ${LIMIT.email}초 제한이 있고, 시간이 지나도 고를 수 있어요.`];
   const example = !pre ? "" : `
     <p class="q">아래와 같은 방식으로 문제가 나와요.</p>
     <div class="ex-wrap card">
@@ -604,7 +652,7 @@ function intro() {
         </div>
       </div>
       <ol class="ex-legend">
-        <li><b aria-hidden="true">1</b><span>받은 메일이나 문자가 실제 화면처럼 나와요. 메일은 받은편지함에서 새 메일을 눌러 열어요.</span></li>
+        <li><b aria-hidden="true">1</b><span>받은 메일이나 문자가 실제 화면처럼 나와요. 메일은 받은편지함에서, 문자는 메시지 목록에서 새로 온 것을 눌러 열어요.</span></li>
         <li><b aria-hidden="true">2</b><span>남은 시간이 줄어들어요. 시간이 지나도 고를 수 있어요.</span></li>
         <li><b aria-hidden="true">3</b><span>실제로 할 행동을 하나 골라요. 고른 행동이 진행되는 모습을 본 뒤 해설이 나와요.</span></li>
       </ol>
@@ -624,11 +672,21 @@ function smsParts(c) {
   const [name, num] = (c.sender || "").split(" / ");
   return { name, head: num || name };
 }
-function smsHTML(c, time, bubbles) {
+// 문자 목록에 함께 보이는 지난 문자 (누를 수 없음, 목록을 실제처럼 보이게. A 11/30, 메일의 OLD_MAIL과 같은 방식)
+const OLD_SMS = {
+  personal: [["엄마", "저녁 먹고 들어와?", "오후 5:41"], ["학과 사무실", "기말고사 시간표가 공지되었습니다.", "오후 2:10"], ["민지", "주말에 영화 볼래?", "어제"]],
+  org: [["팀장님", "내일 회의 10시로 옮겼어요.", "오후 4:20"], ["총무팀", "사무실 정수기 점검 안내입니다.", "오후 1:05"], ["구내식당", "이번 주 식단표를 안내드립니다.", "어제"]]
+};
+// 하는 일: 문제 화면에서는 문자 목록을 먼저 보여 주고, 새 문자를 누르면 대화가 열린다 (A 11/30, 메일 받은편지함과 같은 흐름)
+//   list가 없으면(해설, 연쇄형) 예전처럼 대화만 보여 준다
+function smsHTML(c, time, bubbles, list) {
   const { head } = smsParts(c);
   const link = c.link ? `<br><span class="lnk">${esc(c.link)}</span>` : "";
   const thread = bubbles || `<p class="day">오늘</p><div class="bubble-row"><div class="bubble">${esc(c.body)}${link}</div><time>${time}</time></div>`;
-  return `<div class="sms" role="group" aria-label="휴대폰으로 받은 문자">
+  const old = list ? (OLD_SMS[S.mode] || OLD_SMS.personal).map(([n, s, tt]) => `<div class="sms-row old" aria-disabled="true"><span class="av" aria-hidden="true">${esc(n.charAt(0))}</span><span class="nm">${esc(n)}</span><time>${tt}</time><span class="pv">${esc(s)}</span></div>`).join("") : "";
+  const listHTML = list ? `<div class="sms-list"><p class="sms-title">메시지</p>
+      <button class="sms-row new" id="openSms"><span class="av" aria-hidden="true">?</span><span class="nm">${esc(head)}</span><time>${time}</time><span class="pv">${esc(c.body)}</span><span class="tap-me" aria-hidden="true">눌러서 열기</span></button>${old}</div>` : "";
+  return `<div class="sms${list ? " arrive" : ""}" ${list ? `id="sms" data-view="list"` : `data-view="read"`} role="group" aria-label="휴대폰으로 받은 문자">${listHTML}
     <div class="sms-top"><span class="back" aria-hidden="true">‹</span><span class="avatar" aria-hidden="true">?</span>
       <span class="who">${esc(head)}<small>저장되지 않은 번호</small></span></div>
     <div class="sms-thread">${thread}</div>
@@ -674,7 +732,7 @@ function mailHTML(c, time, open) {
 }
 function cardHTML(c, open) {
   const t = TIMES[S.idx % TIMES.length];
-  return c.channel === "email" ? mailHTML(c, t, open) : smsHTML(c, t);
+  return c.channel === "email" ? mailHTML(c, t, open) : smsHTML(c, t, "", !open);
 }
 
 // 하는 일: 메시지에 없는 수단의 선택지는 같은 뜻의 행동으로 바꾼다 (팀 결정 6번, 예전 game.html 그대로)
@@ -700,23 +758,33 @@ function message() {
       <aside class="choices" aria-label="행동 고르기">
         <h2>이 메시지, 어떻게 할까요?</h2>
         <div class="timer" id="tbar"><i></i></div><p class="timer-txt" id="ttxt"></p>
-        ${isMail ? `<p class="wait-open" id="waitOpen"><span class="left">← 왼쪽</span><span class="up">↑ 위</span> 받은편지함에서 새 메일을 눌러 열면 고를 수 있어요</p>` : ""}
-        ${keys.map(k => `<button class="opt" data-k="${k}" ${isMail ? "disabled" : ""}>${esc(choiceLabel(c, k))}</button>`).join("")}
+        <p class="wait-open" id="waitOpen"><span class="left">← 왼쪽</span><span class="up">↑ 위</span> ${isMail ? "받은편지함에서 새 메일을" : "메시지 목록에서 새 문자를"} 눌러 열면 고를 수 있어요</p>
+        ${keys.map(k => `<button class="opt" data-k="${k}" disabled>${esc(choiceLabel(c, k))}</button>`).join("")}
         <div id="msgErr"></div>
       </aside>
     </div>`, S.phase === "pre" ? 1 : 5);
+  // 수정 (A 11/30): 문자와 메일 모두 메시지를 연 뒤부터 시간이 흐르고 판단 시간을 잰다 (전에는 화면이 뜰 때부터)
+  let opened = false;
+  const openIt = () => {
+    if (opened) return; opened = true;
+    main.querySelectorAll(".opt").forEach(b => b.disabled = false); $("waitOpen").hidden = true;
+    startTimer(LIMIT[c.channel] || LIMIT.sms);
+    c.shownAt = c.shownAt || performance.now();   // 참고: 서버 오류로 다시 그려도 처음 연 시각을 유지
+  };
   if (isMail) {
     const mail = $("mail");
     $("openMail").onclick = () => {
       mail.dataset.view = "read"; $("openMail").classList.add("on"); $("openMail").classList.remove("new");
-      main.querySelectorAll(".opt").forEach(b => b.disabled = false); $("waitOpen").hidden = true;
+      openIt();
     };
     $("backList").onclick = () => mail.dataset.view = "list";
     $("fromBtn").onclick = e => { const open = e.currentTarget.getAttribute("aria-expanded") === "true";
       e.currentTarget.setAttribute("aria-expanded", String(!open)); $("fromDetail").hidden = open; };
+  } else {
+    $("openSms").onclick = () => { $("sms").dataset.view = "read"; openIt(); };
   }
-  startTimer(LIMIT[c.channel] || LIMIT.sms);
-  c.shownAt = c.shownAt || performance.now();   // 참고: 서버 오류로 다시 그려도 처음 뜬 시각을 유지
+  S.over = false; clearInterval(timer);
+  $("tbar").firstElementChild.style.width = "100%"; $("ttxt").textContent = "메시지를 열면 시간이 흘러요";
   main.querySelectorAll(".opt").forEach(b => b.onclick = () => pickAction(c, b.dataset.k));
 }
 
@@ -792,8 +860,8 @@ function addLog(c, r, did, harm) {
 
 // 하는 일: 해설 화면 왼쪽 메시지 위에 단서 위치를 형광펜과 번호로 표시한다 (A 11/02, 새 화면 틀에 맞춰 이름표만 바꿈)
 function annotate(root, clues, phishing) {
-  const pin = n => { const p = document.createElement("span"); p.className = "pin" + (phishing ? "" : " safe"); p.textContent = n; p.setAttribute("aria-hidden", "true"); return p; };
-  const box = (el, n) => { if (!el) return false; el.classList.add("clue-wrap"); if (!phishing) el.classList.add("safe"); el.appendChild(pin(n)); return true; };
+  const pin = n => { const p = document.createElement("span"); p.className = "pin" + (phishing ? "" : " safe"); p.textContent = n; p.dataset.n = n; p.setAttribute("aria-hidden", "true"); return p; };
+  const box = (el, n) => { if (!el) return false; el.classList.add("clue-wrap"); if (!phishing) el.classList.add("safe"); el.dataset.n = n; el.appendChild(pin(n)); return true; };
   const body = root.querySelector(".mail-text, .bubble");
   const markWord = (word, n) => {
     if (!body || !word) return false;
@@ -801,7 +869,7 @@ function annotate(root, clues, phishing) {
     let t;
     while ((t = walk.nextNode())) {
       const i = t.data.indexOf(word); if (i < 0) continue;
-      const m = document.createElement("mark"); m.className = "clue";
+      const m = document.createElement("mark"); m.className = "clue"; m.dataset.n = n;
       const rest = t.splitText(i); rest.splitText(word.length);
       rest.parentNode.replaceChild(m, rest); m.textContent = word; m.after(pin(n));
       return true;
@@ -875,7 +943,26 @@ function explain(c, r, harm, did, tc) {
     </div>
     <div class="row"><button class="btn" id="next">${last ? "다음" : "다음 메시지"}</button></div>`, S.phase === "pre" ? 2 : 5);
   annotate($("exCard"), r.clues, r.is_phishing);
+  revealClues($("exCard"), r.is_phishing);
   $("next").onclick = () => { if (!last) { S.idx++; message(); } else afterPhase($("next")); };
+}
+
+// 하는 일: 해설에서 단서를 번호 순서대로 하나씩 보여 주고(형광펜, 테두리, 번호, 오른쪽 목록), 끝에 도장을 한 번 찍는다 (A 11/30, 부스용)
+//   동작 줄이기 설정이면 처음부터 모두 보여 준다
+function revealClues(card, phishing) {
+  const list = main.querySelector(".ex-box .list");
+  const st = document.createElement("div"); st.className = "stamp" + (phishing ? "" : " safe"); st.textContent = phishing ? "위험" : "정상"; st.setAttribute("aria-hidden", "true");
+  card.appendChild(st);
+  const ns = [...new Set([...card.querySelectorAll("[data-n]")].map(e => +e.dataset.n))].sort((a, b) => a - b);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { st.classList.add("on"); return; }
+  card.classList.add("seq"); if (list) list.classList.add("seq-list");
+  const items = list ? [...list.children] : [];
+  const total = Math.max(ns.length, items.length);
+  for (let k = 0; k < total; k++) setTimeout(() => {
+    if (ns[k] != null) card.querySelectorAll(`[data-n="${ns[k]}"]`).forEach(e => e.classList.add("on"));
+    if (items[k]) items[k].classList.add("on");
+  }, 350 + k * 450);
+  setTimeout(() => st.classList.add("on"), 350 + total * 450 + 150);
 }
 
 /* =====================================================================
@@ -1127,9 +1214,9 @@ function result() {
       const pre = a.phishing_blocked + a.normal_handled, post = b.phishing_blocked + b.normal_handled;
       const tot = a.phishing_total + a.normal_total, tot2 = b.phishing_total + b.normal_total, g = post - pre;
       // 수정 (A 11/23): 사전·사후 모두 만점이면 "성취도 0" 대신 축하 문구 (참여자들이 0을 보고 헷갈려 함). 통계에는 그대로 0으로 들어간다
-      if (pre === tot && post === tot2) return `<div class="verdict-big good gain-card"><span class="ico" aria-hidden="true">✓</span><div><b>사전·사후 모두 만점!</b><span class="sub">처음부터 끝까지 정확하게 판단했어요. 이미 잘하고 있어서 더 오를 점수가 없었어요. (맞힌 문제 ${pre}/${tot} → ${post}/${tot2})</span></div></div>`;
+      if (pre === tot && post === tot2) return `<div class="verdict-big good gain-card up"><span class="ico" aria-hidden="true">${MASCOT}</span><div><b>사전·사후 모두 만점!</b><span class="sub">처음부터 끝까지 정확하게 판단했어요. 이미 잘하고 있어서 더 오를 점수가 없었어요. (맞힌 문제 ${pre}/${tot} → ${post}/${tot2})</span></div></div>`;
       const cls = g > 0 ? "good" : g < 0 ? "bad" : "wait";
-      return `<div class="verdict-big ${cls} gain-card"><span class="ico" aria-hidden="true">${g > 0 ? "▲" : g < 0 ? "▼" : "="}</span><div><b>나의 성취도 ${g > 0 ? "+" : ""}${g}</b><span class="sub">맞힌 문제 사전 ${pre}/${tot} → 사후 ${post}/${tot2} (막은 피싱 + 처리한 업무)</span></div></div>`;
+      return `<div class="verdict-big ${cls} gain-card${g > 0 ? " up" : ""}"><span class="ico" aria-hidden="true">${g > 0 ? MASCOT : g < 0 ? "▼" : "="}</span><div><b>나의 성취도 ${g > 0 ? "+" : ""}${g}</b><span class="sub">맞힌 문제 사전 ${pre}/${tot} → 사후 ${post}/${tot2} (막은 피싱 + 처리한 업무)</span></div></div>`;
     })()}
     <div class="result">
       <div>
@@ -1167,7 +1254,25 @@ function result() {
       <a href="/check" target="_blank" rel="noopener">링크 검사</a>
       <a href="/manual" target="_blank" rel="noopener">대응 매뉴얼</a></div>
     <div class="row"><a class="btn sub" href="/">처음으로</a></div>`, 6);
+  celebrate();
 }
+// 하는 일: 결과 막대를 차례로 차오르게 하고, 성취도가 오른 사람(또는 만점)만 마스코트가 빙글 돌며 별이 터진다 (A 11/30, 부스용)
+function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const bars = [...main.querySelectorAll(".result .pp .track i")];
+  bars.forEach(i => { i.dataset.w = i.style.width; i.style.transition = "none"; i.style.width = "0"; });
+  void main.offsetWidth;
+  bars.forEach((i, k) => setTimeout(() => { i.style.transition = "width .7s cubic-bezier(.3,.7,.3,1)"; i.style.width = i.dataset.w; }, 300 + k * 180));
+  const card = main.querySelector(".gain-card.up");
+  if (!card) return;
+  const ico = card.querySelector(".ico");
+  const burst = document.createElement("span"); burst.className = "burst"; burst.setAttribute("aria-hidden", "true");
+  burst.innerHTML = [[-55, -40], [55, -45], [-60, 25], [62, 22], [0, -62]].map(([x, y]) => `<i style="--x:${x}px;--y:${y}px"></i>`).join("");
+  ico.appendChild(burst);
+  setTimeout(() => { ico.classList.add("spin"); setTimeout(() => burst.classList.add("on"), 380); }, 600);
+}
+// 마스코트 (첫 화면과 같은 봉투, 왼쪽 위 선 없음)
+const MASCOT = `<svg class="m" viewBox="0 0 220 200" overflow="visible">      <g transform="rotate(-9 100 108)">     <rect x="34" y="52" width="136" height="104" rx="18" fill="#3B7BE0" stroke="#2B5FB8" stroke-width="3"/>     <path d="M42 62 L102 104 L162 62" fill="none" stroke="#DCE8FB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>     <ellipse cx="80" cy="122" rx="12" ry="14" fill="#FFFFFF" stroke="#2B5FB8" stroke-width="2"/>     <ellipse cx="122" cy="122" rx="12" ry="14" fill="#FFFFFF" stroke="#2B5FB8" stroke-width="2"/>     <circle cx="87" cy="125" r="5.5" fill="#1B2E5E"/><circle cx="129" cy="125" r="5.5" fill="#1B2E5E"/>     <circle cx="89" cy="122.5" r="1.6" fill="#FFFFFF"/><circle cx="131" cy="122.5" r="1.6" fill="#FFFFFF"/>     <path d="M66 104 L92 107" stroke="#1B2E5E" stroke-width="4.5" stroke-linecap="round"/>     <path d="M110 100 Q122 86 136 96" fill="none" stroke="#1B2E5E" stroke-width="4.5" stroke-linecap="round"/>     <path d="M94 144 L112 140" stroke="#1B2E5E" stroke-width="4" stroke-linecap="round"/>   </g>   <line x1="168" y1="150" x2="150" y2="176" stroke="#2B5FB8" stroke-width="10" stroke-linecap="round"/>   <circle cx="182" cy="126" r="28" fill="#DCE8FB" fill-opacity="0.55" stroke="#2B5FB8" stroke-width="6"/>   <path d="M168 114 Q174 106 184 106" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/> </svg>`;
 
 /* =====================================================================
    메뉴, 시작
