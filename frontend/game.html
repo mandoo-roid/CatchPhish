@@ -409,6 +409,18 @@ details.detail p { font-size: .9rem; }
 .burst.on i:nth-child(2) { animation-delay: .06s; } .burst.on i:nth-child(3) { animation-delay: .12s; } .burst.on i:nth-child(4) { animation-delay: .08s; } .burst.on i:nth-child(5) { animation-delay: .16s; }
 @keyframes fly { 0% { opacity: 0; transform: translate(0,0) scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(120deg); } }
 @media (prefers-reduced-motion: reduce) { .sms.arrive, .sms-row.new { animation: none; } }
+
+/* 추가 (B 11/27, 같은 날 여러 번 바꿈: 편지봉투 → 낚싯바늘 → 돋보기): PC에서 마우스 포인터를 노란 돋보기 모양으로
+   하는 일: 평소에는 노란 돋보기, 누를 수 있는 곳(버튼·링크·카드) 위에서는 돋보기 옆에 반짝이가 붙는다
+   이유: "수상한 메시지를 살펴본다"는 작품 내용과 마스코트의 돋보기를 사이트 어디서나 느끼게 하려고. 남색 테두리로 밝은 바탕에서도 잘 보이게
+   참고: 마우스를 쓰는 기기(PC)에만 적용 (폰·태블릿 터치에는 영향 없음). 렌즈 가운데 작은 점이 실제로 누르는 자리. (렌즈를 조금 키우고 손잡이와 렌즈가 끊김 없이 이어지게 다듬음)
+         글자를 쓰는 칸(링크 검사, 따라 쓰기 등)은 원래 글자 커서를 그대로 둔다. 그림을 못 불러오면 원래 화살표·손가락 모양으로 */
+@media (hover: hover) and (pointer: fine) {
+  html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cline%20x1%3D%2219.6%22%20y1%3D%2219.6%22%20x2%3D%2227%22%20y2%3D%2227%22%20stroke%3D%22%230F1F45%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.6%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.55%22%20stroke%3D%22%230F1F45%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%2218.4%22%20y1%3D%2218.4%22%20x2%3D%2227%22%20y2%3D%2227%22%20stroke%3D%22%23FFD54A%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.6%22%20fill%3D%22none%22%20stroke%3D%22%23FFD54A%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M8%2010%20Q8.8%207.4%2011.4%206.8%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.1%22%20fill%3D%22%230F1F45%22/%3E%3C/svg%3E") 12 12, auto; }
+  a, button, summary, label, select, [role="button"], [onclick], .c { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cline%20x1%3D%2219.6%22%20y1%3D%2219.6%22%20x2%3D%2227%22%20y2%3D%2227%22%20stroke%3D%22%230F1F45%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.6%22%20fill%3D%22%23FFFFFF%22%20fill-opacity%3D%220.55%22%20stroke%3D%22%230F1F45%22%20stroke-width%3D%225%22/%3E%3Cline%20x1%3D%2218.4%22%20y1%3D%2218.4%22%20x2%3D%2227%22%20y2%3D%2227%22%20stroke%3D%22%23FFD54A%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.6%22%20fill%3D%22none%22%20stroke%3D%22%23FFD54A%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M8%2010%20Q8.8%207.4%2011.4%206.8%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.1%22%20fill%3D%22%230F1F45%22/%3E%3Cpath%20d%3D%22M27%202%20L28%205%20L31%206%20L28%207%20L27%2010%20L26%207%20L23%206%20L26%205%20Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%230F1F45%22%20stroke-width%3D%221%22/%3E%3C/svg%3E") 12 12, pointer !important; }
+  input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"] { cursor: text !important; }
+  button:disabled, .btn:disabled, .opt:disabled { cursor: not-allowed !important; }
+}
 </style>
 </head>
 <body>
