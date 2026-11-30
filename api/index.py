@@ -476,6 +476,7 @@ def train_log():
         rec[k] = v
     if rec["retry_ok"] > rec["retry_total"] or rec["play_no"] < 1:
         return bad("게임 기록이 올바르지 않습니다.")
+    rec["mode"] = "easy" if data.get("mode") == "easy" else "challenge"   # 수정 (A 11/30): 쉬움·도전 모드 구분. 예전 기록(칸 없음)은 도전 모드와 같은 규칙
     if not GAMELOG_READY:
         return jsonify({"logged": False})
     try:
