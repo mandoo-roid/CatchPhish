@@ -70,13 +70,23 @@ main:focus { outline: none; }
 .btn:disabled { opacity: .4; cursor: not-allowed; }
 
 /* ===== 자유 훈련: 생활 속 피싱 신호 익히기 (A 11/19, docs/game_draft.html 시안을 사이트로 옮기고 포스터 테마로) =====
-   규칙은 시안 그대로: 60초, 20초마다 1·2·3단계, 피싱 카드를 8초 안 누르면 놓침, 틀린 정상 문자는 약 12초 뒤 다시 나옴
+   규칙은 시안 그대로: 60초, 20초마다 1·2·3단계, 피싱 카드를 8초 안 누르면 놓침 (12/01부터 도전 10초, 쉬움 12초), 틀린 정상 문자는 약 12초 뒤 다시 나옴
    카드 수(8장)와 시간은 폰과 PC가 같다 (팀 결정 20번). 폰은 2열, 넓은 화면은 4열 + 왼쪽 점수판 */
 .back-btn { border: 0; background: none; color: var(--navy); font-weight: 700; padding: .2rem 0; margin-bottom: .8rem; text-decoration: none; display: inline-block; }
 .title { font-family: var(--title); font-weight: 400; font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); color: var(--navy); line-height: 1.25; }
 .intro { display: grid; gap: 1.6rem; align-items: center; max-width: 60rem; }
 .intro .peek { display: block; width: 7rem; }
 .intro .peek svg { display: block; width: 100%; height: auto; }
+.modes { display: grid; gap: .7rem; margin-top: 1.2rem; }
+@media (min-width: 40rem) { .modes { grid-template-columns: 1fr 1fr; } }
+.mode { text-align: left; font: inherit; cursor: pointer; padding: .9rem 1rem; border: var(--bw) solid var(--navy); border-radius: 18px; box-shadow: 4px 5px 0 var(--navy); background: var(--paper); color: var(--navy); }
+.mode:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--navy); }
+.mode b { display: block; font-family: var(--title); font-weight: 400; font-size: 1.45rem; }
+.mode span { display: block; margin-top: .2rem; font-size: .86rem; line-height: 1.5; }
+.mode.easy { background: var(--blue-soft, #E3ECFA); }
+.mode.hard { background: var(--navy); color: #fff; }
+.mode.hard b { color: var(--point); }
+.mode-tag { display: inline-block; margin-left: .5rem; font-size: .8rem; font-weight: 700; padding: .1rem .55rem; border-radius: 999px; border: 2px solid var(--navy); vertical-align: middle; }
 .rules { padding: 1.2rem 1.3rem; margin: 1rem 0 0; display: grid; gap: .6rem; list-style: none; }
 .rules li { display: flex; gap: .7rem; align-items: baseline; }
 .rules li::before { content: ""; flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--point); border: 2px solid var(--navy); transform: translateY(.05rem); }
@@ -225,7 +235,11 @@ main:focus { outline: none; }
         <span class="peek"><svg viewBox="0 0 110 80" aria-hidden="true"><g transform="rotate(-5 50 40)"><rect x="5" y="8" width="84" height="60" rx="12" fill="#3B7BE0" stroke="#2B5FB8" stroke-width="3"/><path d="M11 16 L47 42 L83 16" fill="none" stroke="#DCE8FB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="48" r="7" fill="#fff" stroke="#2B5FB8" stroke-width="2"/><circle cx="58" cy="48" r="7" fill="#fff" stroke="#2B5FB8" stroke-width="2"/><circle cx="37" cy="50" r="3.3" fill="#0F1F45"/><circle cx="61" cy="50" r="3.3" fill="#0F1F45"/><path d="M26 38 l14 2" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/><path d="M52 37 q6 -6 13 -1" fill="none" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/><path d="M41 60 l10 -2" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/></g><line x1="92" y1="62" x2="83" y2="75" stroke="#2B5FB8" stroke-width="6" stroke-linecap="round"/><circle cx="96" cy="50" r="13" fill="#DCE8FB" fill-opacity=".6" stroke="#2B5FB8" stroke-width="4"/></svg></span>
         <h1 class="title">생활 속 피싱 신호 익히기</h1>
         <p class="muted" style="margin-top:.4rem">60초 동안 오는 문자 알림 중에서 피싱만 골라 눌러요.</p>
-        <div class="row" style="margin-top:1.4rem;align-items:center"><button class="btn" id="gobtn">시작하기</button><button class="snd" id="snd0" aria-pressed="false" aria-label="소리 끄기">🔊 소리 켜짐</button></div>
+        <div class="modes">
+          <button class="mode easy" id="easybtn"><b>쉬움 모드</b><span>가볍게 체험해요. 카드가 천천히 사라지고 2단계까지만 나와요. 순위표에는 올라가지 않아요</span></button>
+          <button class="mode hard" id="gobtn"><b>도전 모드</b><span>3단계까지, 순위표에 기록을 올려요. 부스 1등 선물은 도전 모드 기록으로!</span></button>
+        </div>
+        <div class="row" style="margin-top:.9rem;align-items:center"><button class="snd" id="snd0" aria-pressed="false" aria-label="소리 끄기">🔊 소리 켜짐</button></div>
         <p class="muted" style="margin-top:.7rem;font-size:.88rem">게임 중에 소리가 나와요. 끄려면 🔊 버튼을 누르세요.</p>
       </div>
       <div>
@@ -233,7 +247,7 @@ main:focus { outline: none; }
           <li><span>문자 알림이 계속 와요. <b>피싱 문자만</b> 빠르게 누르세요</span></li>
           <li><span>피싱 문자를 그냥 두면 놓친 걸로 쳐요</span></li>
           <li><span>틀린 문자는 나중에 다시 나와요</span></li>
-          <li><span>20초마다 1단계, 2단계, 3단계로 어려워져요</span></li>
+          <li><span>20초마다 1단계, 2단계, 3단계로 어려워져요 (쉬움 모드는 2단계까지)</span></li>
         </ul>
       </div>
     </div>
@@ -319,7 +333,13 @@ const D=[
 ["카드사", "이번 달 적립 포인트 2,300점", 0, 3, "요구하는 행동이 없는 알림이에요", ""],
 ["친구", "이거 너 아니야? ㅋㅋ (링크)", 1, 3, "지인인 척 사진 링크로 악성 앱을 깔게 해요", "스미싱"],
 ["친구", "어제 찍은 사진 단톡방에 올렸어", 0, 3, "링크 없이 알려 주는 문자예요", ""]];
-const T = 60, LIFE = 8, $ = id => document.getElementById(id), g = $("g");
+const T = 60, $ = id => document.getElementById(id), g = $("g");
+// 수정 (A 11/30, 교수님 의견): 쉬움 모드와 도전 모드. 도전 모드는 예전 규칙 그대로 (순위표 서버 재계산과 같아야 해서 바꾸지 않음)
+//   쉬움: 피싱 카드가 12초(정상 카드 12~16초) 동안 남고, 2단계까지만, 틀려도 5점 x 단계만 깎고 카드가 잠기지 않음. 순위표와 제작팀 기록에는 올리지 않음
+// 수정 (A 12/01): 도전 모드도 "너무 빠르다"는 의견으로 피싱 8초 → 10초, 정상 카드 9~13초 → 11~15초로 조금 늦춤 (서버 순위표 재계산은 카드 시간을 쓰지 않아 영향 없음)
+const MODES = { easy: { life: 12, nlife: 12, maxLv: 2, pen: 5, lock: false, name: "쉬움 모드" }, challenge: { life: 10, nlife: 11, maxLv: 3, pen: 10, lock: true, name: "도전 모드" } };
+let mode = "challenge";
+const M = () => MODES[mode];
 let sc, cb, best, tm, run = false, iv, taps, okc, lvl, caught, wrong, lost, queue, retry;
 // 수정 (A 11/24): 막 누르기 막기. 아무거나 빨리 누르면 정확하게 하는 사람보다 점수가 높게 나왔다 (틀려도 5점만 깎여서)
 //   틀리면 지금 단계 x 10점을 깎고 (맞히면 얻는 만큼 잃게), 0.5초 동안 카드를 못 누르게 한다
@@ -343,7 +363,7 @@ function pick(fr) {
 }
 function mk(fr) {
   const d = pick(fr), b = document.createElement("button"); b.className = "c in";
-  b.innerHTML = `<span class="f">${esc(d[0])}</span><span class="m">${esc(d[1])}</span>`; b._d = d; b._t = tm; b._life = 9 + Math.floor(Math.random() * 5);
+  b.innerHTML = `<span class="f">${esc(d[0])}</span><span class="m">${esc(d[1])}</span>`; b._d = d; b._t = tm; b._life = M().nlife + Math.floor(Math.random() * 5);
   if (retry.find(x => x.d === d && x.st === 0)) b._re = 1; b.onclick = () => hit(b); return b;
 }
 function settle(b) { if (b._re) { const r = retry.find(x => x.d === b._d && x.st === 0); if (r) r.st = 1; } }
@@ -362,8 +382,8 @@ function hit(b) {
     b.insertAdjacentHTML("beforeend", `<span class="bd">${esc(d[5])}!</span>`);
     setTimeout(() => b.classList.add("gone"), 420); setTimeout(() => { b.replaceWith(mk()); ensure(); }, 600);
   } else {
-    const pen = 10 * lvl; cb = 0; sc = Math.max(0, sc - pen); SFX.wrong();
-    lockUntil = Date.now() + LOCK_MS; g.classList.add("g-lock"); setTimeout(() => g.classList.remove("g-lock"), LOCK_MS);
+    const pen = M().pen * lvl; cb = 0; sc = Math.max(0, sc - pen); SFX.wrong();
+    if (M().lock) { lockUntil = Date.now() + LOCK_MS; g.classList.add("g-lock"); setTimeout(() => g.classList.remove("g-lock"), LOCK_MS); }
     if (b._re) { const r = retry.find(x => x.d === d && x.st === 0); if (r) r.st = -1; }
     else { wrong.push(d); if (!retry.find(x => x.d === d)) { retry.push({ d: d, st: 0 }); queue.push({ d: d, at: tm - 12 }); } }
     b.classList.add("ng"); b.insertAdjacentHTML("beforeend", `<span class="why r">정상 문자예요 (-${pen}점). ${esc(d[4])}</span>`);
@@ -372,7 +392,7 @@ function hit(b) {
   upd();
 }
 function expire() {
-  [...g.children].forEach(b => { if (b._d[2] === 1 && !b._busy && (b._t - tm) >= LIFE) {
+  [...g.children].forEach(b => { if (b._d[2] === 1 && !b._busy && (b._t - tm) >= M().life) {
     b._busy = 1; cb = 0; lost.push(b._d); SFX.miss(); ev.push([Date.now() - t0, -1, lvl]);
     b.insertAdjacentHTML("beforeend", `<span class="why y">놓쳤어요! ${esc(b._d[5])}: ${esc(b._d[4])}</span>`);
     setTimeout(() => b.classList.add("gone"), 1400); setTimeout(() => { b.replaceWith(mk()); ensure(); }, 1580);
@@ -406,7 +426,7 @@ function start() {
   iv = setInterval(() => {
     tm--; $("tt").textContent = tm + "초"; $("bar").style.width = (tm / T * 100) + "%";
     if (tm === 40) { setLv(2); stageBanner(2); $("tbar").classList.add("s2"); SFX.level(); }
-    if (tm === 20) { setLv(3); stageBanner(3); $("tbar").classList.replace("s2", "s3"); SFX.level(); }
+    if (tm === 20 && M().maxLv >= 3) { setLv(3); stageBanner(3); $("tbar").classList.replace("s2", "s3"); SFX.level(); }
     if (tm > 0 && tm <= 5) { SFX.tick(); $("tbar").classList.add("hurry"); $("tt").classList.add("hot"); }
     expire(); refreshSome(); if (tm <= 0) end();
   }, 1000);
@@ -418,15 +438,15 @@ function end() {
   sendLog({ score: sc, caught: caught.length, lost: lost.length, wrong: wrong.length, taps, retry_total: rd.length, retry_ok: rok, best_combo: best });
   // 수정 (A 11/24): 내 최고 기록 (이 기기에 저장). 다시 도전하고 싶게 하려고. 저장이 안 되면 이번 점수만 보여 준다
   let myBest = sc, newBest = false;
-  try { const prev = parseInt(localStorage.getItem("cp_game_best") || "0", 10) || 0;
-    newBest = sc > prev && prev > 0; myBest = Math.max(prev, sc); localStorage.setItem("cp_game_best", String(myBest)); } catch (e) { /* 저장 안 되면 넘어감 */ }
+  try { const prev = parseInt(localStorage.getItem(BEST_KEY()) || "0", 10) || 0;
+    newBest = sc > prev && prev > 0; myBest = Math.max(prev, sc); localStorage.setItem(BEST_KEY(), String(myBest)); } catch (e) { /* 저장 안 되면 넘어감 */ }
   const top = uniq(wrong.concat(lost)).slice(0, 3);
   const lessons = top.length ? top.map(d => `<p class="it"><b>${esc(d[0])} · ${esc(d[1])}</b> (${d[2] ? "피싱" : "정상"})<br>${esc(d[4])}</p>`).join("") : `<p class="it">헷갈린 문자가 없었어요!</p>`;
   const by = {}; caught.forEach(d => { by[d[5]] = (by[d[5]] || 0) + 1; });
   const tags = Object.keys(by).length ? Object.entries(by).map(([k, v]) => `<span class="mt">${esc(k)} ${v}</span>`).join("") : `<p class="it">아직 없어요</p>`;
   $("res").innerHTML = `
     <div class="res">
-      <h1 class="title">끝! 이번 판 결과예요</h1>
+      <h1 class="title">끝! 이번 판 결과예요<span class="mode-tag">${M().name}</span></h1>
       <div class="card big"><div><div class="n">${sc}</div><div class="l">점수</div></div><div><div class="n">${caught.length}</div><div class="l">잡은 피싱</div></div>
         <div><div class="n">${lost.length}</div><div class="l">놓친 피싱</div></div><div><div class="n">${acc}%</div><div class="l">정확도</div></div></div>
       ${rd.length ? `<div class="card learn">틀렸다가 다시 나온 문자<div class="n">${rok} / ${rd.length} 맞힘</div>한 판 안에서 고쳐 배운 정도예요</div>` : ""}
@@ -435,12 +455,14 @@ function end() {
         <div class="card box"><h2>오늘 배운 것</h2><p class="muted" style="margin-bottom:.3rem">헷갈린 문자</p>${lessons}</div>
         <div class="card box"><h2>잡은 피싱 수법</h2>${tags}</div>
       </div>
-      <div class="card box"><h2 id="besth" style="user-select:none">내 최고 기록</h2><p><b>${myBest}점</b>${newBest ? " (새 최고 기록!)" : ""}</p><div id="teambox"></div></div>
-      <div class="card box" id="rankbox"><h2>순위표</h2><p class="muted">불러오는 중이에요...</p></div>
-      <div class="row"><button class="btn" id="again">다시 하기</button><a class="btn sub" href="/">처음으로</a></div>
-      <p class="muted">[다시 하기]로 이어서 도전하면, 내 최고 점수만 순위표에 올라가요.</p>
+      <div class="card box"><h2 id="besth" style="user-select:none">내 최고 기록 (${M().name})</h2><p><b>${myBest}점</b>${newBest ? " (새 최고 기록!)" : ""}</p><div id="teambox"></div></div>
+      ${mode === "challenge" ? `<div class="card box" id="rankbox"><h2>순위표</h2><p class="muted">불러오는 중이에요...</p></div>` : `<div class="card box"><h2>순위표</h2><p class="muted">쉬움 모드 기록은 순위표에 올라가지 않아요. 기록에 도전하려면 도전 모드를 해 보세요!</p><div class="row" style="margin-top:.6rem"><button class="btn" id="toHard">도전 모드 하기</button></div></div>`}
+      <div class="row"><button class="btn" id="again">다시 하기 (${M().name})</button><a class="btn sub" href="/">처음으로</a></div>
+      ${mode === "challenge" ? `<p class="muted">[다시 하기]로 이어서 도전하면, 내 최고 점수만 순위표에 올라가요.</p>` : ""}
     </div>`;
-  show("res"); $("again").onclick = start; rankFlow(sc, gameToken, ev.slice()); teamDoor();
+  show("res"); $("again").onclick = start;
+  if (mode === "challenge") { rankFlow(sc, gameToken, ev.slice()); teamDoor(); }
+  else $("toHard").onclick = () => { mode = "challenge"; start(); };
 }
 // ===== 순위표 (A 11/24, 서버 약속 11번) =====
 // 하는 일: 별명이 있으면 이번 점수를 바로 올리고, 없으면 순위표와 별명 칸을 보여 준다. 별명은 이 기기에 기억한다
@@ -569,6 +591,8 @@ function gamePlayer() {
     return p;
   } catch (e) { return tmpPlayer || (tmpPlayer = mkId()); }
 }
+// 내 최고 기록은 모드마다 따로 (도전 모드는 예전 칸 그대로)
+const BEST_KEY = () => mode === "easy" ? "cp_game_best_easy" : "cp_game_best";
 function sendLog(nums) {
   let player = gamePlayer(), playNo = 1;
   try {
@@ -577,7 +601,7 @@ function sendLog(nums) {
   } catch (e) { /* 저장 안 되면 1번째 판으로 */ }
   try {
     fetch("/api/train-log", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ player, play_no: playNo, ...nums }) }).catch(() => {});
+      body: JSON.stringify({ player, play_no: playNo, mode, ...nums }) }).catch(() => {});
   } catch (e) { /* 보내기 실패는 무시 */ }
 }
 // 하는 일: 게임 중에 나가기. 점수는 아직 어디에도 저장하지 않아서 중간에 나가도 기록 문제는 없다
@@ -585,7 +609,8 @@ $("quit").onclick = () => {
   if (!confirm("게임을 그만하고 처음 화면으로 갈까요?")) return;
   run = false; clearInterval(iv); $("tbar").classList.remove("hurry"); show("st");
 };
-$("gobtn").onclick = () => { audio(); start(); };   // 참고: 누르는 순간 소리 장치를 켠다 (폰 정책)
+$("gobtn").onclick = () => { mode = "challenge"; audio(); start(); };   // 참고: 누르는 순간 소리 장치를 켠다 (폰 정책)
+$("easybtn").onclick = () => { mode = "easy"; audio(); start(); };
 
 // 하는 일: ☰ 메뉴 열고 닫기
 const side = $("side"), menuBtn = $("menuBtn");
