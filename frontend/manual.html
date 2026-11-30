@@ -168,6 +168,63 @@ main.main { max-width: 48rem; }
 /* 수정 (A 11/20): 두 버튼을 같은 크기로. 폰에서는 위아래로 꽉 차게 */
 .next a { flex: 1 1 14rem; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 3.2rem; }
 
+/* ===== 수정 (B 12/07): 대응 매뉴얼 꾸밈 — 정부 보안수칙 안내물처럼 번호·아이콘 카드 (색·바탕은 사이트 그대로, 글은 그대로) =====
+   하는 일: 맨 위 제목 상자, 01·02·03 구역 번호, 판단 기준 2칸, 유형 A~D 2×2 카드(큰 글자 탭·아이콘·"이렇게 확인하세요" 강조 상자),
+            헷갈릴 때 3칸, 경찰청 상자의 예방 3칸·피해 4단계 2칸·10계명 번호 타일
+   이유: 글만 길게 이어져 한눈에 안 들어와서 (전시 대비). 아이콘은 직접 그린 단순한 선 그림, 기관 로고는 쓰지 않음 */
+main.main { max-width: 62rem; }   /* 카드를 두 칸·세 칸으로 놓으려고 폭을 조금 넓힘 (A의 48rem보다 넓게) */
+.m-hero { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; margin: .4rem 0 2.2rem; padding: 1.6rem 1.8rem;
+  background: var(--navy); color: #fff; border-radius: var(--r-card); box-shadow: 6px 7px 0 var(--shadow); }
+.m-hero h1 { font-family: var(--title); font-weight: 400; font-size: clamp(2rem, 1.5rem + 2.2vw, 3rem); color: #fff; margin: .1rem 0 .4rem; }
+.m-hero .lead { color: #DCE8FB; margin: 0; }
+.m-kicker { display: inline-block; margin: 0; padding: .15rem .8rem; border-radius: 999px; background: var(--point); color: var(--navy); font-weight: 800; font-size: .85rem; }
+.m-hero-ico { flex: none; width: 6.5rem; height: 6.5rem; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 6px rgba(255,230,153,.55); }
+.m-hero-ico svg { width: 70%; }
+.m-sec { display: flex; align-items: center; gap: .7rem; font-family: var(--title); font-weight: 400; font-size: clamp(1.4rem, 1.2rem + 1vw, 1.85rem); color: var(--navy); margin: 2.4rem 0 1rem; }
+.m-step { display: inline-grid; place-items: center; min-width: 3rem; padding: .1rem .55rem; border-radius: 10px; background: var(--blue); color: #fff; font-size: 1.2rem; box-shadow: 3px 3px 0 var(--navy); }
+.ico { display: grid; place-items: center; flex: none; width: 3.6rem; height: 3.6rem; border-radius: 16px; background: var(--field); }
+.ico svg { width: 78%; }
+.m-two { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .m-two { grid-template-columns: 1fr 1fr; } }
+.m-look { display: flex; gap: 1rem; align-items: flex-start; background: var(--paper); border: var(--bw) solid var(--navy); border-radius: var(--r-card); box-shadow: 6px 7px 0 var(--shadow); padding: 1.3rem 1.4rem; }
+.m-look h3 { font-family: var(--title); font-weight: 400; font-size: 1.4rem; color: var(--navy); margin: 0 0 .35rem; }
+.m-look h3 b { color: var(--blue); font-weight: 400; }
+.m-look p { margin: 0; color: var(--ink); }
+.m-types { display: grid; gap: 1.1rem; }
+@media (min-width: 48rem) { .m-types { grid-template-columns: 1fr 1fr; } }
+.m-type { position: relative; background: var(--paper); border: var(--bw) solid var(--navy); border-radius: var(--r-card); box-shadow: 6px 7px 0 var(--shadow); padding: 1.2rem 1.3rem 1.1rem; display: flex; flex-direction: column; gap: .3rem; }
+.m-type-head { display: flex; align-items: center; gap: .8rem; margin-bottom: .4rem; }
+.m-type-head h3 { flex: 1; font-family: var(--title); font-weight: 400; font-size: 1.35rem; line-height: 1.3; color: var(--navy); margin: 0; }
+.m-tab { display: grid; place-items: center; flex: none; width: 2.8rem; height: 2.8rem; border-radius: 12px; background: var(--point); border: var(--bw) solid var(--navy); font: 400 1.6rem var(--title); color: var(--navy); }
+.m-dt { margin: 0; font-size: .8rem; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.m-dd { margin: 0 0 .5rem; }
+.m-do { margin-top: auto; background: var(--blue-soft); border-left: 5px solid var(--blue); border-radius: 0 12px 12px 0; padding: .65rem .9rem; }
+.m-do .m-dt { color: var(--blue); }
+.m-do p:last-child { margin: 0; font-weight: 700; color: var(--navy); }
+.m-ex { margin: .5rem 0 0; font-size: .86rem; color: var(--muted); display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
+.m-ex span { flex: none; font-size: .72rem; font-weight: 800; color: var(--navy); background: var(--field); border-radius: 999px; padding: .05rem .55rem; }
+.m-tips { display: grid; gap: 1rem; }
+@media (min-width: 48rem) { .m-tips { grid-template-columns: repeat(3, 1fr); } }
+.m-tip { background: var(--paper); border: var(--bw) solid var(--navy); border-radius: var(--r-card); box-shadow: 6px 7px 0 var(--shadow); padding: 1.2rem 1.25rem; }
+.m-tip h3 { font-family: var(--title); font-weight: 400; font-size: 1.25rem; color: var(--navy); margin: .7rem 0 .35rem; }
+.m-tip p { margin: 0; font-size: .95rem; }
+/* 경찰청 상자 안 */
+.official { margin-top: 2.8rem; }
+.prev-grid { display: grid; gap: 0; }
+@media (min-width: 48rem) { .prev-grid { grid-template-columns: repeat(3, 1fr); } .prev-grid .grp + .grp { border-left: 1px solid var(--line); } }
+.prev-grid .grp, .step-grid .grp { position: relative; }
+.g-ico { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--field); margin-bottom: .5rem; }
+.g-ico svg { width: 78%; }
+.step-grid { display: grid; gap: 0; }
+@media (min-width: 48rem) { .step-grid { grid-template-columns: 1fr 1fr; } .step-grid .grp:first-child { grid-column: 1 / -1; } .step-grid .grp:nth-child(3) { border-left: 1px solid var(--line); } }
+.official .call b { font-family: var(--title); font-weight: 400; font-size: 1.7rem; color: var(--blue); }
+@media (min-width: 48rem) { .official .ten { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; } }
+.official .ten li { background: var(--field); border-radius: 14px; padding: .8rem .9rem; }
+.next { justify-content: center; }
+.next a.btn { text-decoration: none; background: var(--blue); color: #fff; border: var(--bw) solid var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.next a.btn.sub { background: var(--paper); color: var(--navy); }
+@media (max-width: 30rem) { .m-hero { padding: 1.3rem 1.2rem; } .m-hero-ico { width: 4.4rem; height: 4.4rem; } .m-look { flex-direction: column; } }
+
 /* 추가 (B 11/27, 같은 날 여러 번 바꿈: 편지봉투 → 낚싯바늘 → 돋보기): PC에서 마우스 포인터를 노란 돋보기 모양으로
    하는 일: 평소에는 노란 돋보기, 누를 수 있는 곳(버튼·링크·카드) 위에서는 돋보기 옆에 반짝이가 붙는다
    이유: "수상한 메시지를 살펴본다"는 작품 내용과 마스코트의 돋보기를 사이트 어디서나 느끼게 하려고. 남색 테두리로 밝은 바탕에서도 잘 보이게
@@ -194,72 +251,49 @@ main.main { max-width: 48rem; }
   </nav>
 
 <main class="main" id="main">
-  <h1>피싱 대응 매뉴얼</h1>
-  <p class="lead">받은 메일이나 문자가 진짜인지 애매할 때 보는 정리예요. 체험에 나온 상황을 바탕으로 썼어요.</p>
-
-  <h2>먼저 두 가지를 보세요</h2>
-  <div class="two">
-    <div class="look">
-      <h3>보낸 곳</h3>
-      <p>보이는 이름이 아니라 실제 주소와 번호를 봐요. 회사나 기관 이름을 내세워도 주소는 바깥 주소일 수 있어요. 거꾸로 회사 주소라는 것만으로 믿지도 않아요.</p>
-    </div>
-    <div class="look">
-      <h3>요구하는 행동</h3>
-      <p>돈(계좌 변경, 납부), 개인정보, 로그인, 앱 설치, 첨부 열기를 요구하면 처리를 멈추고 따로 확인해요. 이런 요구가 없는 평소 업무라면 바로 처리해도 돼요.</p>
-    </div>
+  <!-- 수정 (B 12/07): 화면 꾸밈만 바꿈 (글은 그대로). 정부 보안수칙 안내물처럼 번호·아이콘이 달린 카드로 나눠 한눈에 보이게 -->
+  <section class="m-hero">
+    <div><p class="m-kicker">메일·문자 피싱, 이것만은 지켜요</p><h1>피싱 대응 매뉴얼</h1><p class="lead">받은 메일이나 문자가 진짜인지 애매할 때 보는 정리예요. 체험에 나온 상황을 바탕으로 썼어요.</p></div>
+    <span class="m-hero-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="30" height="22" rx="4" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6"/><path d="M7 14 L20 24 L33 14" fill="none" stroke="#0F1F45" stroke-width="2.6" stroke-linejoin="round"/><circle cx="34" cy="31" r="7" fill="#FFE699" stroke="#0F1F45" stroke-width="2.6"/><path d="M39 36 L44 41" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/></svg></span>
+  </section>
+  <h2 class="m-sec"><span class="m-step">01</span>먼저 두 가지를 보세요</h2>
+  <div class="m-two">
+    <div class="m-look"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="11" width="30" height="22" rx="4" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6"/><path d="M7 14 L20 24 L33 14" fill="none" stroke="#0F1F45" stroke-width="2.6" stroke-linejoin="round"/><circle cx="34" cy="31" r="7" fill="#FFE699" stroke="#0F1F45" stroke-width="2.6"/><path d="M39 36 L44 41" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/></svg></span><div><h3><b>①</b> 보낸 곳</h3><p>보이는 이름이 아니라 실제 주소와 번호를 봐요. 회사나 기관 이름을 내세워도 주소는 바깥 주소일 수 있어요. 거꾸로 회사 주소라는 것만으로 믿지도 않아요.</p></div></div>
+    <div class="m-look"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 L43 39 H5 Z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 17 V28" stroke="#0F1F45" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="33.5" r="2" fill="#0F1F45"/></svg></span><div><h3><b>②</b> 요구하는 행동</h3><p>돈(계좌 변경, 납부), 개인정보, 로그인, 앱 설치, 첨부 열기를 요구하면 처리를 멈추고 따로 확인해요. 이런 요구가 없는 평소 업무라면 바로 처리해도 돼요.</p></div></div>
   </div>
-
-  <h2>이런 메시지가 오면 이렇게 확인하세요</h2>
-
-  <section class="type">
-    <span class="mark" aria-hidden="true">A</span>
-    <h3>기관이나 회사 이름을 빌린 메시지</h3>
-    <dl>
-      <dt>이런 모습이에요</dt><dd>건강보험, 수사기관, 인사팀처럼 믿을 만한 이름으로 보내요.</dd>
-      <dt>이렇게 확인하세요</dt><dd class="do">기관이나 회사 이름이 보여도 믿지 말고, 공식 앱이나 대표번호로 직접 확인하세요.</dd>
-    </dl>
-    <p class="ex">체험 속 예: 건강검진 결과 문자, 사이버수사 안내 문자, 연말정산 서류 메일</p>
-  </section>
-
-  <section class="type">
-    <span class="mark" aria-hidden="true">B</span>
-    <h3>진짜와 비슷한 주소</h3>
-    <dl>
-      <dt>이런 모습이에요</dt><dd>진짜 이름과 한 글자만 다르거나, gov처럼 기관 이름이 들어갔지만 기관 주소가 아니에요.</dd>
-      <dt>이렇게 확인하세요</dt><dd class="do">주소를 한 글자씩 읽어 보세요. 한 글자만 달라도 가짜일 수 있어요. 정부 기관 주소는 .go.kr로 끝나요.</dd>
-    </dl>
-    <p class="ex">체험 속 예: 메신저 계정 제한 문자, 개발 서비스 보안 경고 메일</p>
-  </section>
-
-  <section class="type">
-    <span class="mark" aria-hidden="true">C</span>
-    <h3>서두르게 하는 말</h3>
-    <dl>
-      <dt>이런 모습이에요</dt><dd>‘오늘 중’, ‘불이익’, ‘24시간 안에’, ‘벌금’처럼 생각할 시간을 빼앗는 말을 써요.</dd>
-      <dt>이렇게 확인하세요</dt><dd class="do">서두르게 하는 말이 보이면 일단 멈추세요. 급하다고 할수록 따로 확인할 이유예요.</dd>
-    </dl>
-    <p class="ex">체험 속 예: 연말정산 서류 메일, 거래처 계좌 변경 메일</p>
-  </section>
-
-  <section class="type">
-    <span class="mark" aria-hidden="true">D</span>
-    <h3>여러 단계로 이어지는 함정</h3>
-    <dl>
-      <dt>이런 모습이에요</dt><dd>문자 → 가짜 앱 설치 페이지 → 가짜 PDF 뷰어 → 추가 앱과 권한 → 화면 정보 탈취처럼 한 단계씩 끌고 가요.</dd>
-      <dt>이렇게 확인하세요</dt><dd class="do">앱 설치나 정보 입력을 요구하면 거기서 멈추세요. 한 번 누르면 다음 함정으로 이어지니 첫 단계에서 멈추는 게 가장 안전해요.</dd>
-    </dl>
-    <p class="ex">체험 속 예: 정부24 지원금 문자</p>
-  </section>
-
-  <h2>전화로 확인할 때</h2>
-  <p>메일이나 문자에 적힌 번호로 전화하지 마세요. 그 번호로 전화하는 것 자체가 함정일 수 있어요. 공식 대표번호나 평소 알던 담당자 연락처를 직접 찾아 거세요.</p>
-
-  <h2>진짜 업무 메시지도 있어요</h2>
-  <p>모든 메시지를 멈추면 일이 밀리고 담당자에게 확인 요청이 몰려요. 정기 비밀번호 변경 공지는 비밀번호를 회신하라고 하지 않고 포털 메뉴로 안내해요. 사내 우편실 택배 문자는 돈이나 개인정보, 앱 설치를 요구하지 않아요. 이런 메시지는 바로 처리해도 돼요.</p>
-
-  <h2>이미 눌렀거나 설치했다면</h2>
-  <p>더 진행하지 말고 보안 담당자에게 알리세요. 설치한 앱을 지우고 휴대폰을 점검받아요.</p>
-
+  <h2 class="m-sec"><span class="m-step">02</span>이런 메시지가 오면 이렇게 확인하세요</h2>
+  <div class="m-types">
+    <section class="m-type">
+      <div class="m-type-head"><span class="m-tab" aria-hidden="true">A</span><h3>기관이나 회사 이름을 빌린 메시지</h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M6 18 L24 8 L42 18 Z" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6" stroke-linejoin="round"/><path d="M11 20 V35 M19 20 V35 M29 20 V35 M37 20 V35" stroke="#0F1F45" stroke-width="2.6" stroke-linecap="round"/><path d="M7 39 H41" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="12" r="6" fill="#FFE699" stroke="#0F1F45" stroke-width="2.2"/><path d="M36 9 V12.5 M36 15 V15.2" stroke="#0F1F45" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+      <p class="m-dt">이런 모습이에요</p><p class="m-dd">건강보험, 수사기관, 인사팀처럼 믿을 만한 이름으로 보내요.</p>
+      <div class="m-do"><p class="m-dt">이렇게 확인하세요</p><p>기관이나 회사 이름이 보여도 믿지 말고, 공식 앱이나 대표번호로 직접 확인하세요.</p></div>
+      <p class="m-ex"><span>체험 속 예</span>건강검진 결과 문자, 사이버수사 안내 문자, 연말정산 서류 메일</p>
+    </section>
+    <section class="m-type">
+      <div class="m-type-head"><span class="m-tab" aria-hidden="true">B</span><h3>진짜와 비슷한 주소</h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="22" rx="6" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6"/><text x="24" y="28" font-family="sans-serif" font-size="12" font-weight="800" fill="#0F1F45" text-anchor="middle">examp1e</text><path d="M17 39 Q24 43 31 39" fill="none" stroke="#2563C9" stroke-width="2.6" stroke-linecap="round"/></svg></span></div>
+      <p class="m-dt">이런 모습이에요</p><p class="m-dd">진짜 이름과 한 글자만 다르거나, gov처럼 기관 이름이 들어갔지만 기관 주소가 아니에요.</p>
+      <div class="m-do"><p class="m-dt">이렇게 확인하세요</p><p>주소를 한 글자씩 읽어 보세요. 한 글자만 달라도 가짜일 수 있어요. 정부 기관 주소는 .go.kr로 끝나요.</p></div>
+      <p class="m-ex"><span>체험 속 예</span>메신저 계정 제한 문자, 개발 서비스 보안 경고 메일</p>
+    </section>
+    <section class="m-type">
+      <div class="m-type-head"><span class="m-tab" aria-hidden="true">C</span><h3>서두르게 하는 말</h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="#FFE699" stroke="#0F1F45" stroke-width="2.6"/><path d="M24 17 V26 L31 30" fill="none" stroke="#0F1F45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12 L14 7 M40 12 L34 7" stroke="#0F1F45" stroke-width="2.8" stroke-linecap="round"/></svg></span></div>
+      <p class="m-dt">이런 모습이에요</p><p class="m-dd">‘오늘 중’, ‘불이익’, ‘24시간 안에’, ‘벌금’처럼 생각할 시간을 빼앗는 말을 써요.</p>
+      <div class="m-do"><p class="m-dt">이렇게 확인하세요</p><p>서두르게 하는 말이 보이면 일단 멈추세요. 급하다고 할수록 따로 확인할 이유예요.</p></div>
+      <p class="m-ex"><span>체험 속 예</span>연말정산 서류 메일, 거래처 계좌 변경 메일</p>
+    </section>
+    <section class="m-type">
+      <div class="m-type-head"><span class="m-tab" aria-hidden="true">D</span><h3>여러 단계로 이어지는 함정</h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="30" width="12" height="12" rx="3" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.4"/><rect x="18" y="20" width="12" height="12" rx="3" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.4"/><rect x="32" y="8" width="12" height="12" rx="3" fill="#FFE699" stroke="#0F1F45" stroke-width="2.4"/><path d="M11 27 Q14 22 17 24 M25 17 Q28 12 31 14" fill="none" stroke="#2563C9" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
+      <p class="m-dt">이런 모습이에요</p><p class="m-dd">문자 → 가짜 앱 설치 페이지 → 가짜 PDF 뷰어 → 추가 앱과 권한 → 화면 정보 탈취처럼 한 단계씩 끌고 가요.</p>
+      <div class="m-do"><p class="m-dt">이렇게 확인하세요</p><p>앱 설치나 정보 입력을 요구하면 거기서 멈추세요. 한 번 누르면 다음 함정으로 이어지니 첫 단계에서 멈추는 게 가장 안전해요.</p></div>
+      <p class="m-ex"><span>체험 속 예</span>정부24 지원금 문자</p>
+    </section>
+  </div>
+  <h2 class="m-sec"><span class="m-step">03</span>헷갈릴 때 기억할 것</h2>
+  <div class="m-tips">
+    <div class="m-tip"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 6 H22 L25 15 L20 19 Q24 28 30 31 L34 26 L42 29 V37 Q42 42 36 42 Q10 40 8 12 Q8 6 14 6 Z" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6" stroke-linejoin="round"/><path d="M33 7 L43 17 M43 7 L33 17" stroke="#C62828" stroke-width="3" stroke-linecap="round"/></svg></span><h3>전화로 확인할 때</h3><p>메일이나 문자에 적힌 번호로 전화하지 마세요. 그 번호로 전화하는 것 자체가 함정일 수 있어요. 공식 대표번호나 평소 알던 담당자 연락처를 직접 찾아 거세요.</p></div>
+    <div class="m-tip"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#E3F4EA" stroke="#0F1F45" stroke-width="2.6"/><path d="M15 24 L21.5 30.5 L33 18" fill="none" stroke="#1E7A4E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>진짜 업무 메시지도 있어요</h3><p>모든 메시지를 멈추면 일이 밀리고 담당자에게 확인 요청이 몰려요. 정기 비밀번호 변경 공지는 비밀번호를 회신하라고 하지 않고 포털 메뉴로 안내해요. 사내 우편실 택배 문자는 돈이나 개인정보, 앱 설치를 요구하지 않아요. 이런 메시지는 바로 처리해도 돼요.</p></div>
+    <div class="m-tip"><span class="ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="38" rx="5" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6"/><circle cx="24" cy="23" r="8" fill="#FDECEC" stroke="#C62828" stroke-width="2.4"/><path d="M24 19 V24 M24 27 V27.2" stroke="#C62828" stroke-width="2.6" stroke-linecap="round"/><path d="M21 38 H27" stroke="#0F1F45" stroke-width="2.4" stroke-linecap="round"/></svg></span><h3>이미 눌렀거나 설치했다면</h3><p>더 진행하지 말고 보안 담당자에게 알리세요. 설치한 앱을 지우고 휴대폰을 점검받아요.</p></div>
+  </div>
   <!-- 경찰청 피싱 대응 매뉴얼 (B 11/02 추가). 위 내용(우리 시나리오·사례조사 바탕)과 섞지 않고 따로 둔다 -->
   <section class="official" aria-labelledby="official-title">
     <header>
@@ -267,8 +301,9 @@ main.main { max-width: 48rem; }
       <h2 id="official-title" class="t-ico"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l11 4v8.5c0 7.2-4.6 12.8-11 15.5C10.6 28.3 6 22.7 6 15.5V7z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 16.5l4 4 7-8" fill="none" stroke="#F2C14E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>경찰청 피싱 대응 매뉴얼</span></h2>
       <p>경찰청과 금융감독원이 안내하는 예방 체크리스트, 피해를 입었을 때 할 일, 보이스피싱 10계명이에요.</p>
     </header>
+    <div class="prev-grid">
     <div class="grp">
-      <h3>휴대폰에서 바로 할 수 있어요</h3>
+      <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.6"/><path d="M24 15 L31 18 V24 Q31 30 24 33 Q17 30 17 24 V18 Z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.2" stroke-linejoin="round"/></svg></span><h3>휴대폰에서 바로 할 수 있어요</h3>
       <ul>
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#1F4E8C" stroke-width="1.6"/><path d="M4.5 9.5l3 3 6-7" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>휴대폰에 신분증 사진, 계좌 비밀번호 같은 개인정보를 저장하지 않아요</span></li>
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#1F4E8C" stroke-width="1.6"/><path d="M4.5 9.5l3 3 6-7" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>모바일 백신 앱(예: 알약M, V3)을 설치하고 주기적으로 검사해요</span></li>
@@ -276,7 +311,7 @@ main.main { max-width: 48rem; }
       </ul>
     </div>
     <div class="grp">
-      <h3>통신사에 신청해요</h3>
+      <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 20 L16 44 M24 20 L32 44 M19 34 H29" stroke="#0F1F45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="17" r="4" fill="#FFE699" stroke="#0F1F45" stroke-width="2.4"/><path d="M14 9 Q9 17 14 25 M34 9 Q39 17 34 25 M9 5 Q2 17 9 29 M39 5 Q46 17 39 29" fill="none" stroke="#2563C9" stroke-width="2.4" stroke-linecap="round"/></svg></span><h3>통신사에 신청해요</h3>
       <p class="where">SKT, KT, LG U+ 고객은 국번 없이 114로 신청할 수 있어요</p>
       <ul>
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#1F4E8C" stroke-width="1.6"/><path d="M4.5 9.5l3 3 6-7" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>휴대폰 소액결제 차단</span></li>
@@ -285,17 +320,19 @@ main.main { max-width: 48rem; }
       </ul>
     </div>
     <div class="grp">
-      <h3>은행 앱이나 은행 창구에서 신청해요</h3>
+      <span class="g-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 17 L24 6 L43 17 Z" fill="#FFE699" stroke="#0F1F45" stroke-width="2.6" stroke-linejoin="round"/><rect x="9" y="19" width="30" height="16" fill="#E3ECFA" stroke="#0F1F45" stroke-width="2.4"/><path d="M15 21 V33 M24 21 V33 M33 21 V33" stroke="#0F1F45" stroke-width="2.4"/><path d="M6 40 H42" stroke="#0F1F45" stroke-width="3" stroke-linecap="round"/></svg></span><h3>은행 앱이나 은행 창구에서 신청해요</h3>
       <ul>
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#1F4E8C" stroke-width="1.6"/><path d="M4.5 9.5l3 3 6-7" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>여신거래 안심 차단 서비스<small>내 이름으로 신용대출, 카드론, 신용카드 발급을 하지 못하게 막아요</small></span></li>
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#1F4E8C" stroke-width="1.6"/><path d="M4.5 9.5l3 3 6-7" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>비대면 계좌개설 차단 서비스<small>내 이름으로 비대면 새 계좌를 열지 못하게 막아요</small></span></li>
       </ul>
+    </div>
     </div>
     <!-- 피해를 입었다면 (B 11/03 추가). 출처: 토스뱅크 글에 정리된 경찰청·금융감독원 자료. 토스 앱·토스뱅크 전용 안내는 넣지 않음 -->
     <div class="band">
       <h3>이미 피해를 입었다면</h3>
       <p>당황하지 말고 신고와 차단을 함께 해요. 빠를수록 피해를 줄일 수 있어요.</p>
     </div>
+    <div class="step-grid">
     <div class="grp">
       <h3>1. 바로 신고하고 막아요</h3>
       <div class="call">
@@ -331,6 +368,7 @@ main.main { max-width: 48rem; }
         <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#1F4E8C" stroke-width="1.6"/><path d="M4.5 9.5l3 3 6-7" fill="none" stroke="#1F4E8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>개인정보 보호 포털에서 나도 모르게 진행된 본인확인 내역과 가입 사이트를 조회해요</span></li>
       </ul>
     </div>
+    </div>
     <div class="band band-title">
       <!-- 수정 (B 11/09): 제목 옆 아이콘. 기관 로고는 쓰지 않고 일반 모양(전화기+느낌표)으로 그렸다 -->
       <h3 class="t-ico"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="7" y="2.5" width="16" height="25" rx="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.3"/><path d="M12.5 23.5h5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M15 8.5v7" stroke="#F2C14E" stroke-width="2.8" stroke-linecap="round"/><circle cx="15" cy="19" r="1.7" fill="#F2C14E"/></svg><span>금융감독원 보이스피싱 10계명</span></h3>
@@ -355,8 +393,8 @@ main.main { max-width: 48rem; }
   </section>
 
   <div class="next">
-    <a class="main" href="/">피싱 대응 체험 시작</a>
-    <a href="/check">의심 링크 검사해 보기</a>
+    <a class="btn" href="/">피싱 대응 체험 시작</a>
+    <a class="btn sub" href="/check">의심 링크 검사해 보기</a>
   </div>
 </main>
 <script>
