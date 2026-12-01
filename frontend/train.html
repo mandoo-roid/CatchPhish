@@ -457,7 +457,7 @@ const T = 60, $ = id => document.getElementById(id), g = $("g");
 // 수정 (A 11/30, 교수님 의견): 쉬움 모드와 도전 모드. 도전 모드는 예전 규칙 그대로 (순위표 서버 재계산과 같아야 해서 바꾸지 않음)
 //   쉬움: 피싱 카드가 12초(정상 카드 12~16초) 동안 남고, 2단계까지만, 틀려도 5점 x 단계만 깎고 카드가 잠기지 않음. 순위표와 제작팀 기록에는 올리지 않음
 // 수정 (A 12/01): 도전 모드도 "너무 빠르다"는 의견으로 피싱 8초 → 10초, 정상 카드 9~13초 → 11~15초로 조금 늦춤 (서버 순위표 재계산은 카드 시간을 쓰지 않아 영향 없음)
-const MODES = { easy: { life: 12, nlife: 12, maxLv: 2, pen: 5, lock: false, name: "쉬움 모드" }, challenge: { life: 10, nlife: 11, maxLv: 3, pen: 10, lock: true, name: "도전 모드" } };
+const MODES = { easy: { life: 16, nlife: 16, maxLv: 2, pen: 5, lock: false, name: "쉬움 모드" }, challenge: { life: 10, nlife: 11, maxLv: 3, pen: 10, lock: true, name: "도전 모드" } };
 let mode = "challenge";
 const M = () => MODES[mode];
 let sc, cb, best, tm, run = false, iv, taps, okc, lvl, caught, wrong, lost, queue, retry;
